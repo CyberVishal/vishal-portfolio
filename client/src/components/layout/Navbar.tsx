@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
-import { Menu, X, Terminal } from "lucide-react";
+import { Menu, X, Code } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 
@@ -18,8 +18,10 @@ export default function Navbar() {
   }, []);
 
   const navLinks = [
-    { name: "SYSTEMS", href: "#work" },
-    { name: "CAPABILITIES", href: "#services" },
+    { name: "SKILLS", href: "#skills" },
+    { name: "PROJECTS", href: "#projects" },
+    { name: "EXPERIENCE", href: "#experience" },
+    { name: "CERTIFICATIONS", href: "#certifications" },
     { name: "CONTACT", href: "#contact" },
   ];
 
@@ -35,29 +37,30 @@ export default function Navbar() {
       <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
         <button
           onClick={() => navigate("/")}
-          className="flex items-center gap-2 text-2xl font-serif font-black tracking-widest hover:text-primary transition-colors neon-primary bg-transparent border-none cursor-pointer"
+          className="flex items-center gap-2 text-xl font-serif font-black tracking-widest hover:text-primary transition-colors neon-primary bg-transparent border-none cursor-pointer"
         >
-          <Terminal className="w-6 h-6" />
-          NEXUS
+          <Code className="w-5 h-5" />
+          VT
         </button>
 
         {/* Desktop Nav */}
-        <div className="hidden md:flex items-center space-x-8">
+        <div className="hidden md:flex items-center space-x-6">
           {navLinks.map((link) => (
             <a
               key={link.name}
               href={link.href}
-              className="text-xs font-bold hover:text-primary transition-colors uppercase tracking-widest hover:glow"
+              className="text-xs font-bold hover:text-primary transition-colors uppercase tracking-widest"
             >
               {link.name}
             </a>
           ))}
-          <motion.button
+          <motion.a
+            href="#contact"
             whileHover={{ boxShadow: "0 0 20px #ff00ff" }}
             className="px-6 py-2 border-2 border-primary font-bold text-primary uppercase tracking-widest hover:bg-primary hover:text-background transition-all duration-300 text-xs"
           >
-            EXECUTE
-          </motion.button>
+            HIRE ME
+          </motion.a>
         </div>
 
         {/* Mobile Toggle */}
@@ -89,9 +92,12 @@ export default function Navbar() {
                   {link.name}
                 </a>
               ))}
-              <button className="w-40 px-6 py-2 border-2 border-primary text-primary font-bold uppercase">
-                EXECUTE
-              </button>
+              <a
+                href="#contact"
+                className="w-40 px-6 py-2 border-2 border-primary text-primary font-bold uppercase text-center"
+              >
+                HIRE ME
+              </a>
             </div>
           </motion.div>
         )}

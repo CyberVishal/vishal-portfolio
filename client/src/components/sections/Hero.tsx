@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, Suspense } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Github, Linkedin, Mail } from "lucide-react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { OrbitControls, Icosahedron, MeshDistortMaterial } from "@react-three/drei";
 import { CyberpunkEarth } from "@/components/3d/CyberpunkEarth";
@@ -31,7 +31,7 @@ function RotatingObject() {
 
 export default function Hero() {
   const [displayText, setDisplayText] = useState("");
-  const fullText = "NEXUS DIGITAL SYSTEMS";
+  const fullText = "VISHAL TIWARI";
 
   useEffect(() => {
     let index = 0;
@@ -42,12 +42,12 @@ export default function Hero() {
       } else {
         clearInterval(interval);
       }
-    }, 50);
+    }, 80);
     return () => clearInterval(interval);
   }, []);
 
   return (
-    <section className="relative h-screen w-full overflow-hidden flex items-center justify-center grid-bg">
+    <section className="relative h-screen w-full overflow-hidden flex items-center justify-center grid-bg pt-20">
       {/* 3D Background */}
       <div className="absolute inset-0 z-0">
         <Suspense fallback={<div className="w-full h-full bg-gradient-to-b from-primary/20 via-background to-background" />}>
@@ -76,8 +76,8 @@ export default function Hero() {
           animate={{ opacity: 1 }}
           transition={{ duration: 1 }}
         >
-          <div className="mb-6 inline-block border border-primary/50 px-4 py-2 text-xs font-bold tracking-widest uppercase">
-            <span className="text-secondary">///</span> SYSTEM INITIALIZED
+          <div className="mb-6 inline-block border border-secondary/50 px-4 py-2 text-xs font-bold tracking-widest uppercase">
+            <span className="text-accent">///</span> CYBERSECURITY ENGINEER
           </div>
 
           <h1 className="text-6xl md:text-8xl font-serif font-black mb-6 tracking-widest neon-primary">
@@ -85,29 +85,63 @@ export default function Hero() {
             <span className="animate-pulse">_</span>
           </h1>
 
-          <p className="text-lg md:text-2xl text-secondary font-bold mb-4 font-mono">
-            HACKING THE FUTURE OF DESIGN
+          <p className="text-lg md:text-2xl text-secondary font-bold mb-2 font-mono">
+            FINAL-YEAR B.TECH CSE (IoT & CYBER SECURITY)
           </p>
 
           <p className="max-w-2xl mx-auto text-base md:text-lg text-muted-foreground mb-12 font-mono leading-relaxed">
-            We create cutting-edge digital experiences through code, 3D visualization, <br className="hidden md:block" />
-            and cyberpunk aesthetics. Welcome to the matrix.
+            Passionate about ethical hacking, network security, and building tools to safeguard digital systems.
+            <br className="hidden md:block" />
+            CV Raman Global University, Bhubaneswar
           </p>
 
-          <div className="flex flex-col md:flex-row gap-6 justify-center">
-            <motion.button
+          <div className="flex flex-col md:flex-row gap-6 justify-center mb-8">
+            <motion.a
+              href="#projects"
               whileHover={{ scale: 1.05, boxShadow: "0 0 30px #ff00ff" }}
               className="px-8 py-4 border-2 border-primary font-bold text-primary uppercase tracking-widest hover:bg-primary hover:text-background transition-all duration-300 font-mono"
             >
-              INITIATE
-            </motion.button>
-            <motion.button
+              VIEW WORK
+            </motion.a>
+            <motion.a
+              href="#contact"
               whileHover={{ scale: 1.05, boxShadow: "0 0 30px #00ffff" }}
               className="px-8 py-4 border-2 border-secondary font-bold text-secondary uppercase tracking-widest hover:bg-secondary hover:text-background transition-all duration-300 font-mono flex items-center justify-center gap-2"
             >
-              EXPLORE <ArrowRight className="w-5 h-5" />
-            </motion.button>
+              GET IN TOUCH <ArrowRight className="w-5 h-5" />
+            </motion.a>
           </div>
+
+          {/* Social Links */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.8, duration: 1 }}
+            className="flex justify-center gap-6"
+          >
+            <a
+              href="https://github.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-3 border-2 border-primary text-primary hover:bg-primary hover:text-background transition-all duration-300"
+            >
+              <Github className="w-5 h-5" />
+            </a>
+            <a
+              href="https://linkedin.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-3 border-2 border-secondary text-secondary hover:bg-secondary hover:text-background transition-all duration-300"
+            >
+              <Linkedin className="w-5 h-5" />
+            </a>
+            <a
+              href="mailto:vishalsandilya04@gmail.com"
+              className="p-3 border-2 border-accent text-accent hover:bg-accent hover:text-background transition-all duration-300"
+            >
+              <Mail className="w-5 h-5" />
+            </a>
+          </motion.div>
         </motion.div>
 
         {/* Terminal-style footer */}
@@ -117,7 +151,7 @@ export default function Hero() {
           transition={{ delay: 0.5, duration: 1 }}
           className="absolute bottom-10 left-1/2 -translate-x-1/2 text-xs font-mono text-muted-foreground border border-muted px-4 py-2"
         >
-          $ sudo nexus --initialize
+          $ whoami && ./check_skills.sh
         </motion.div>
       </div>
     </section>

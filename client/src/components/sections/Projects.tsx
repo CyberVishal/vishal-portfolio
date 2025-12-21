@@ -1,33 +1,36 @@
 import { motion } from "framer-motion";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, Github } from "lucide-react";
 
 const projects = [
   {
     id: 1,
-    title: "NEURAL NEXUS",
-    category: "3D INTERFACE",
-    status: "ACTIVE",
-    description: "Neural network visualizer with real-time data streaming",
+    title: "PASSWORD CHECKER",
+    category: "SECURITY TOOL",
+    status: "COMPLETE",
+    description: "Python tool to analyze password strength and suggest security improvements for enhanced protection.",
+    tech: ["Python", "Security Analysis"],
   },
   {
     id: 2,
-    title: "QUANTUM VAULT",
-    category: "SECURITY SYSTEM",
-    status: "DEPLOYED",
-    description: "Encrypted asset management interface with biometric auth",
+    title: "PORT SCANNER",
+    category: "NETWORK UTILITY",
+    status: "COMPLETE",
+    description: "Python utility to scan target IPs for open ports and identify active services on network.",
+    tech: ["Python", "Networking", "Cybersecurity"],
   },
-  {
-    id: 3,
-    title: "MATRIX FLOW",
-    category: "DATA VISUALIZATION",
-    status: "ACTIVE",
-    description: "Real-time analytics dashboard with immersive 3D rendering",
-  },
+];
+
+const coursework = [
+  "Python Programming",
+  "Database Management Systems (SQL)",
+  "Network Security",
+  "Ethical Hacking",
+  "IoT Fundamentals",
 ];
 
 export default function Projects() {
   return (
-    <section id="work" className="py-24 md:py-32 bg-background relative">
+    <section id="projects" className="py-24 md:py-32 bg-background relative">
       <div className="absolute inset-0 grid-bg opacity-50" />
 
       <div className="container px-6 md:px-12 relative z-10">
@@ -41,11 +44,12 @@ export default function Projects() {
             // PROJECT REGISTRY
           </div>
           <h2 className="text-4xl md:text-6xl font-serif font-black neon mb-6">
-            OPERATIONAL SYSTEMS
+            DEPLOYED SYSTEMS
           </h2>
         </motion.div>
 
-        <div className="space-y-6">
+        {/* Projects */}
+        <div className="space-y-6 mb-20">
           {projects.map((project, index) => (
             <motion.div
               key={project.id}
@@ -62,29 +66,59 @@ export default function Projects() {
                   <h3 className="text-2xl md:text-3xl font-serif font-bold mb-2 group-hover:text-primary transition-colors">
                     {project.title}
                   </h3>
-                  <p className="text-sm font-mono text-muted-foreground mb-2">
+                  <p className="text-sm font-mono text-muted-foreground mb-4">
                     {project.description}
                   </p>
-                  <div className="flex gap-3 flex-wrap">
+                  <div className="flex gap-3 flex-wrap mb-4">
                     <span className="inline-block px-3 py-1 border border-secondary/50 text-xs uppercase font-mono text-secondary">
                       {project.category}
                     </span>
                     <span className="inline-block px-3 py-1 bg-accent/20 border border-accent text-xs uppercase font-mono text-accent">
                       {project.status}
                     </span>
+                    {project.tech.map((t) => (
+                      <span key={t} className="inline-block px-3 py-1 border border-muted/50 text-xs font-mono text-muted-foreground">
+                        {t}
+                      </span>
+                    ))}
                   </div>
                 </div>
 
-                <motion.button
+                <motion.a
                   whileHover={{ scale: 1.1 }}
+                  href="#"
                   className="flex-shrink-0 p-3 border-2 border-primary text-primary hover:bg-primary hover:text-background transition-all duration-300"
                 >
-                  <ExternalLink className="w-5 h-5" />
-                </motion.button>
+                  <Github className="w-5 h-5" />
+                </motion.a>
               </div>
             </motion.div>
           ))}
         </div>
+
+        {/* Coursework */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="bg-card/30 border-2 border-muted/30 p-8 backdrop-blur-sm"
+        >
+          <div className="mb-4 font-mono text-xs uppercase tracking-widest text-secondary">
+            // ACADEMIC COURSEWORK
+          </div>
+          <h3 className="text-2xl font-serif font-bold mb-6 uppercase tracking-wider">RELEVANT EDUCATION</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {coursework.map((course, index) => (
+              <motion.div
+                key={index}
+                whileHover={{ scale: 1.02 }}
+                className="px-6 py-4 border border-secondary/50 text-sm font-mono text-secondary hover:bg-secondary/10 transition-all duration-300"
+              >
+                ▸ {course}
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
       </div>
     </section>
   );
