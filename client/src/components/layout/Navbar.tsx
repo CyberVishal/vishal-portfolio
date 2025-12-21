@@ -1,13 +1,13 @@
 import { useState, useEffect } from "react";
-import { Link } from "wouter";
-import { Menu, X } from "lucide-react";
+import { useLocation } from "wouter";
+import { Menu, X, Terminal } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [, navigate] = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -18,27 +18,28 @@ export default function Navbar() {
   }, []);
 
   const navLinks = [
-    { name: "Work", href: "#work" },
-    { name: "Services", href: "#services" },
-    { name: "About", href: "#about" },
-    { name: "Contact", href: "#contact" },
+    { name: "SYSTEMS", href: "#work" },
+    { name: "CAPABILITIES", href: "#services" },
+    { name: "CONTACT", href: "#contact" },
   ];
 
   return (
     <nav
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out border-b border-transparent",
+        "fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out border-b-2 border-transparent font-mono",
         isScrolled
-          ? "bg-background/80 backdrop-blur-md border-border py-4"
+          ? "bg-background/80 backdrop-blur-lg border-primary/50 py-3"
           : "bg-transparent py-6"
       )}
     >
       <div className="container mx-auto px-6 md:px-12 flex items-center justify-between">
-        <Link href="/">
-          <a className="text-2xl font-serif font-bold tracking-tighter hover:text-primary transition-colors">
-            AURA SPACES
-          </a>
-        </Link>
+        <button
+          onClick={() => navigate("/")}
+          className="flex items-center gap-2 text-2xl font-serif font-black tracking-widest hover:text-primary transition-colors neon-primary bg-transparent border-none cursor-pointer"
+        >
+          <Terminal className="w-6 h-6" />
+          NEXUS
+        </button>
 
         {/* Desktop Nav */}
         <div className="hidden md:flex items-center space-x-8">
@@ -46,19 +47,22 @@ export default function Navbar() {
             <a
               key={link.name}
               href={link.href}
-              className="text-sm font-medium hover:text-primary transition-colors uppercase tracking-widest"
+              className="text-xs font-bold hover:text-primary transition-colors uppercase tracking-widest hover:glow"
             >
               {link.name}
             </a>
           ))}
-          <Button variant="outline" className="rounded-none border-primary text-primary hover:bg-primary hover:text-primary-foreground">
-            Start Project
-          </Button>
+          <motion.button
+            whileHover={{ boxShadow: "0 0 20px #ff00ff" }}
+            className="px-6 py-2 border-2 border-primary font-bold text-primary uppercase tracking-widest hover:bg-primary hover:text-background transition-all duration-300 text-xs"
+          >
+            EXECUTE
+          </motion.button>
         </div>
 
         {/* Mobile Toggle */}
         <button
-          className="md:hidden text-foreground"
+          className="md:hidden text-foreground bg-transparent border-none cursor-pointer"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
         >
           {isMobileMenuOpen ? <X /> : <Menu />}
@@ -72,20 +76,22 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-background border-b border-border overflow-hidden"
+            className="md:hidden bg-background border-b-2 border-primary/30 overflow-hidden"
           >
             <div className="flex flex-col items-center py-8 space-y-6">
               {navLinks.map((link) => (
                 <a
                   key={link.name}
                   href={link.href}
-                  className="text-lg font-serif hover:text-primary transition-colors"
+                  className="text-lg font-mono font-bold hover:text-primary transition-colors uppercase"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   {link.name}
                 </a>
               ))}
-              <Button className="w-40 rounded-none">Start Project</Button>
+              <button className="w-40 px-6 py-2 border-2 border-primary text-primary font-bold uppercase">
+                EXECUTE
+              </button>
             </div>
           </motion.div>
         )}

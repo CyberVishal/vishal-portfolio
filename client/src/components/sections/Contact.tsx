@@ -9,56 +9,60 @@ import { useToast } from "@/hooks/use-toast";
 import { motion } from "framer-motion";
 
 const formSchema = z.object({
-  name: z.string().min(2, { message: "Name must be at least 2 characters." }),
-  email: z.string().email({ message: "Please enter a valid email." }),
-  message: z.string().min(10, { message: "Message must be at least 10 characters." }),
+  name: z.string().min(2),
+  email: z.string().email(),
+  message: z.string().min(10),
 });
 
 export default function Contact() {
   const { toast } = useToast();
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
-    defaultValues: {
-      name: "",
-      email: "",
-      message: "",
-    },
+    defaultValues: { name: "", email: "", message: "" },
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
     toast({
-      title: "Message Sent",
-      description: "We'll get back to you shortly.",
+      title: "TRANSMISSION RECEIVED",
+      description: "Your signal has been encrypted and queued for processing.",
     });
     form.reset();
   }
 
   return (
     <section id="contact" className="py-24 md:py-32 bg-background relative overflow-hidden">
-      {/* Decorative Text */}
-      <div className="absolute -top-20 -right-20 text-[20rem] font-serif text-muted/20 select-none pointer-events-none opacity-10">
-        Talk
-      </div>
+      {/* Animated Background Elements */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/20 rounded-full filter blur-3xl opacity-30 animate-pulse" />
 
-      <div className="container px-6 md:px-12 grid md:grid-cols-2 gap-16 items-start">
+      <div className="container px-6 md:px-12 grid md:grid-cols-2 gap-16 relative z-10">
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
         >
-          <span className="text-primary text-sm uppercase tracking-widest font-medium mb-4 block">Get in touch</span>
-          <h2 className="text-4xl md:text-6xl font-serif mb-8 leading-tight">
-            Ready to shape <br /> your vision?
+          <div className="mb-4 font-mono text-xs uppercase tracking-widest text-secondary">
+            // ENCRYPTION PROTOCOL
+          </div>
+          <h2 className="text-4xl md:text-6xl font-serif font-black mb-8 neon-primary leading-tight">
+            INITIATE CONTACT
           </h2>
-          <p className="text-lg text-muted-foreground mb-12 max-w-md">
-            Whether it's a complete renovation or a new build, we are here to bring your dream space to life.
+          <p className="text-lg text-muted-foreground mb-12 max-w-md font-mono leading-relaxed">
+            Upload your mission parameters. We'll analyze, iterate, and deploy your digital transformation.
           </p>
-          
-          <div className="space-y-4 text-muted-foreground">
-            <p>hello@auraspaces.com</p>
-            <p>+1 (555) 000-0000</p>
-            <p>123 Design Avenue, New York, NY</p>
+
+          <div className="space-y-4 font-mono text-sm">
+            <div className="flex items-center gap-3">
+              <span className="text-secondary">$</span>
+              <span>nexus@digital-systems.io</span>
+            </div>
+            <div className="flex items-center gap-3">
+              <span className="text-secondary">$</span>
+              <span>+1-NEXUS-HACKER</span>
+            </div>
+            <div className="flex items-center gap-3">
+              <span className="text-secondary">$</span>
+              <span>0xNEXUS.DIGITAL</span>
+            </div>
           </div>
         </motion.div>
 
@@ -66,7 +70,7 @@ export default function Contact() {
           initial={{ opacity: 0, x: 20 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          className="bg-card p-8 md:p-10"
+          className="bg-card/50 backdrop-blur-sm border-2 border-primary/30 p-8 hover:border-primary/70 transition-all duration-300"
         >
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
@@ -75,9 +79,13 @@ export default function Contact() {
                 name="name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-base">Name</FormLabel>
+                    <FormLabel className="text-sm uppercase tracking-widest font-bold">User ID</FormLabel>
                     <FormControl>
-                      <Input placeholder="John Doe" {...field} className="bg-background border-border focus-visible:ring-primary rounded-none h-12" />
+                      <Input
+                        placeholder="ENTER IDENTIFIER"
+                        {...field}
+                        className="bg-background border-muted focus-visible:ring-primary focus-visible:border-primary rounded-none h-12 font-mono uppercase text-sm"
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -88,9 +96,13 @@ export default function Contact() {
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-base">Email</FormLabel>
+                    <FormLabel className="text-sm uppercase tracking-widest font-bold">Relay Address</FormLabel>
                     <FormControl>
-                      <Input placeholder="john@example.com" {...field} className="bg-background border-border focus-visible:ring-primary rounded-none h-12" />
+                      <Input
+                        placeholder="user@encrypted.io"
+                        {...field}
+                        className="bg-background border-muted focus-visible:ring-primary focus-visible:border-primary rounded-none h-12 font-mono"
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -101,17 +113,25 @@ export default function Contact() {
                 name="message"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-base">Message</FormLabel>
+                    <FormLabel className="text-sm uppercase tracking-widest font-bold">Transmission</FormLabel>
                     <FormControl>
-                      <Textarea placeholder="Tell us about your project..." {...field} className="bg-background border-border focus-visible:ring-primary rounded-none min-h-[150px]" />
+                      <Textarea
+                        placeholder="ENCODE YOUR MESSAGE..."
+                        {...field}
+                        className="bg-background border-muted focus-visible:ring-primary focus-visible:border-primary rounded-none min-h-[150px] font-mono text-sm uppercase"
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
-              <Button type="submit" className="w-full h-12 text-base rounded-none hover:bg-primary/90">
-                Send Message
-              </Button>
+              <motion.button
+                whileHover={{ boxShadow: "0 0 30px #ff00ff" }}
+                type="submit"
+                className="w-full h-12 text-base font-bold uppercase tracking-widest rounded-none border-2 border-primary text-primary hover:bg-primary hover:text-background transition-all duration-300 font-mono"
+              >
+                ENCRYPT & SEND
+              </motion.button>
             </form>
           </Form>
         </motion.div>

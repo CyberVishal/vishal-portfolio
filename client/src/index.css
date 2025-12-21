@@ -24,8 +24,8 @@
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
 
-  --font-sans: 'DM Sans', sans-serif;
-  --font-serif: 'Playfair Display', serif;
+  --font-sans: 'Space Mono', monospace;
+  --font-serif: 'Orbitron', sans-serif;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -33,36 +33,36 @@
 }
 
 :root {
-  /* Warm Dark Mode Base */
-  --background: 20 10% 10%;
-  --foreground: 35 30% 90%;
+  /* Cyberpunk Hacker Theme */
+  --background: 260 30% 8%;
+  --foreground: 120 100% 50%;
 
-  --card: 20 10% 13%;
-  --card-foreground: 35 30% 90%;
+  --card: 260 30% 12%;
+  --card-foreground: 120 100% 50%;
 
-  --popover: 20 10% 10%;
-  --popover-foreground: 35 30% 90%;
+  --popover: 260 30% 10%;
+  --popover-foreground: 120 100% 50%;
 
-  --primary: 35 60% 60%;
-  --primary-foreground: 20 10% 10%;
+  --primary: 280 100% 50%;
+  --primary-foreground: 260 30% 8%;
 
-  --secondary: 20 5% 20%;
-  --secondary-foreground: 35 30% 90%;
+  --secondary: 180 100% 50%;
+  --secondary-foreground: 260 30% 8%;
 
-  --muted: 20 5% 25%;
-  --muted-foreground: 35 10% 70%;
+  --muted: 260 20% 30%;
+  --muted-foreground: 120 50% 40%;
 
-  --accent: 35 60% 60%;
-  --accent-foreground: 20 10% 10%;
+  --accent: 0 100% 50%;
+  --accent-foreground: 260 30% 8%;
 
-  --destructive: 0 62% 30%;
-  --destructive-foreground: 35 30% 90%;
+  --destructive: 0 100% 50%;
+  --destructive-foreground: 260 30% 8%;
 
-  --border: 20 5% 20%;
-  --input: 20 5% 20%;
-  --ring: 35 60% 60%;
+  --border: 260 30% 25%;
+  --input: 260 30% 20%;
+  --ring: 120 100% 50%;
 
-  --radius: 0rem; /* Sharp edges for brutalist feel */
+  --radius: 0rem;
 }
 
 @layer base {
@@ -70,15 +70,99 @@
     @apply border-border;
   }
   body {
-    @apply font-sans antialiased bg-background text-foreground selection:bg-primary/30;
+    @apply font-sans antialiased bg-background text-foreground selection:bg-primary/50;
+    background: linear-gradient(135deg, #0a0e27 0%, #1a0033 50%, #0a1a2e 100%);
   }
   h1, h2, h3, h4, h5, h6 {
-    @apply font-serif font-medium tracking-tight;
+    @apply font-serif font-bold tracking-wide;
   }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+  
+  /* Glitch Effect */
+  .glitch {
+    position: relative;
+    animation: glitch 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+  }
+  
+  @keyframes glitch {
+    0% {
+      text-shadow: -2px 0 #ff00ff, 2px 0 #00ffff;
+    }
+    20% {
+      text-shadow: -2px -2px #ff00ff, 2px 2px #00ffff;
+    }
+    40% {
+      text-shadow: -2px 2px #ff00ff, 2px -2px #00ffff;
+    }
+    60% {
+      text-shadow: 2px 0 #ff00ff, -2px 0 #00ffff;
+    }
+    80% {
+      text-shadow: 2px 2px #ff00ff, -2px -2px #00ffff;
+    }
+    100% {
+      text-shadow: -2px 0 #ff00ff, 2px 0 #00ffff;
+    }
+  }
+
+  /* Neon Glow */
+  .neon {
+    text-shadow: 0 0 7px #00ffff, 0 0 10px #00ffff, 0 0 21px #00ffff, 0 0 42px #0ff;
+  }
+
+  .neon-primary {
+    text-shadow: 0 0 7px #ff00ff, 0 0 10px #ff00ff, 0 0 21px #ff00ff, 0 0 42px #ff00ff;
+  }
+
+  .neon-accent {
+    text-shadow: 0 0 7px #ff0000, 0 0 10px #ff0000, 0 0 21px #ff0000, 0 0 42px #ff0000;
+  }
+
+  /* Scanline Effect */
+  .scanlines {
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(0, 255, 255, 0.03),
+      rgba(0, 255, 255, 0.03) 1px,
+      transparent 1px,
+      transparent 2px
+    );
+    animation: flicker 0.15s infinite;
+  }
+
+  @keyframes flicker {
+    0%, 100% {
+      text-shadow: -1px 0 #00ffff;
+    }
+    50% {
+      text-shadow: 1px 0 #00ffff;
+    }
+  }
+
+  /* Pulse Neon */
+  .pulse-neon {
+    animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 0 0 rgba(0, 255, 255, 0.7);
+    }
+    50% {
+      box-shadow: 0 0 0 10px rgba(0, 255, 255, 0);
+    }
+  }
+
+  /* Grid Background */
+  .grid-bg {
+    background-image: 
+      linear-gradient(0deg, transparent 24%, rgba(0, 255, 255, 0.05) 25%, rgba(0, 255, 255, 0.05) 26%, transparent 27%, transparent 74%, rgba(0, 255, 255, 0.05) 75%, rgba(0, 255, 255, 0.05) 76%, transparent 77%, transparent),
+      linear-gradient(90deg, transparent 24%, rgba(0, 255, 255, 0.05) 25%, rgba(0, 255, 255, 0.05) 26%, transparent 27%, transparent 74%, rgba(0, 255, 255, 0.05) 75%, rgba(0, 255, 255, 0.05) 76%, transparent 77%, transparent);
+    background-size: 50px 50px;
   }
 }
