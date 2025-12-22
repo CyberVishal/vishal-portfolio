@@ -141,11 +141,28 @@ export default function DinosaurGame() {
           <motion.div
             animate={{ y: dino.y }}
             transition={{ type: "tween", duration: 0.03 }}
-            className="absolute left-12 w-10 h-10 bg-gradient-to-br from-primary to-secondary rounded-sm"
             style={{
               top: `${GROUND_Y}px`,
             }}
-          />
+            className="absolute left-12 flex items-center justify-center"
+          >
+            <svg width="40" height="40" viewBox="0 0 40 40" className="text-primary">
+              <g fill="currentColor" stroke="currentColor" strokeWidth="1">
+                {/* Head */}
+                <rect x="8" y="6" width="16" height="12" fill="currentColor" />
+                {/* Eye */}
+                <rect x="18" y="8" width="3" height="3" fill="#00ffff" />
+                {/* Body */}
+                <rect x="12" y="18" width="16" height="12" fill="currentColor" />
+                {/* Front leg */}
+                <rect x="20" y="28" width="3" height="8" fill="currentColor" />
+                {/* Back leg */}
+                <rect x="26" y="28" width="3" height="8" fill="currentColor" />
+                {/* Tail */}
+                <polygon points="28,18 28,14 35,14" fill="currentColor" />
+              </g>
+            </svg>
+          </motion.div>
 
           {/* Obstacles */}
           <AnimatePresence>

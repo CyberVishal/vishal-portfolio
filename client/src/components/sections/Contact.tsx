@@ -7,7 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
 import { motion } from "framer-motion";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Mail, Phone, MapPin, Linkedin, Github } from "lucide-react";
 
 const formSchema = z.object({
   name: z.string().min(2),
@@ -81,6 +81,27 @@ export default function Contact() {
                 <div className="font-mono text-xs uppercase tracking-widest text-accent mb-1">Location</div>
                 <div className="font-mono text-sm">Bhubaneswar, Odisha</div>
               </div>
+            </div>
+
+            <div className="flex items-center gap-4 pt-4">
+              <motion.a
+                href="https://www.linkedin.com/in/vishal-tiwari-40b9491b0"
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ scale: 1.2, boxShadow: "0 0 20px #00ffff" }}
+                className="p-3 border-2 border-secondary text-secondary hover:bg-secondary hover:text-background transition-all duration-300"
+              >
+                <Linkedin className="w-5 h-5" />
+              </motion.a>
+              <motion.a
+                href="https://github.com/CyberVishal"
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ scale: 1.2, boxShadow: "0 0 20px #ff00ff" }}
+                className="p-3 border-2 border-primary text-primary hover:bg-primary hover:text-background transition-all duration-300"
+              >
+                <Github className="w-5 h-5" />
+              </motion.a>
             </div>
           </div>
         </motion.div>

@@ -79,8 +79,8 @@ function SkillCard({ icon: Icon, title, skills, color, index }: SkillCardProps) 
         {/* Glow Background */}
         <motion.div
           animate={{
-            opacity: isHovered ? 0.6 : 0.2,
-            scale: isHovered ? 1.15 : 1,
+            opacity: isHovered ? 0.3 : 0.1,
+            scale: isHovered ? 1.1 : 1,
           }}
           className="absolute inset-0 rounded-lg blur-xl"
           style={{ backgroundColor: color }}
@@ -98,7 +98,7 @@ function SkillCard({ icon: Icon, title, skills, color, index }: SkillCardProps) 
           >
             <Icon
               className="w-12 h-12 transition-all duration-300"
-              style={{ color: color as string }}
+              color={color}
               strokeWidth={1.5}
             />
           </motion.div>
@@ -121,10 +121,10 @@ function SkillCard({ icon: Icon, title, skills, color, index }: SkillCardProps) 
               >
                 <motion.span
                   animate={{
-                    color: isHovered ? color : "#00ffff",
-                    scale: isHovered ? 1.2 : 1,
+                    scale: isHovered ? 1.1 : 1,
                   }}
-                  className="text-lg group-hover/skill:scale-125 transition-transform"
+                  className="text-lg transition-transform"
+                  style={{ color: isHovered ? color : "#00ffff" }}
                 >
                   ▸
                 </motion.span>

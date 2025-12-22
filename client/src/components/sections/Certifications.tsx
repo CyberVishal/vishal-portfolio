@@ -46,7 +46,7 @@ export default function Certifications() {
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-12">
-          {/* Certifications */}
+          {/* Certifications with Card Stacking */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -59,12 +59,31 @@ export default function Certifications() {
               </h3>
             </div>
 
-            <div className="space-y-6">
+            <div className="space-y-6 relative">
               {certifications.map((cert, index) => (
                 <motion.div
                   key={index}
-                  whileHover={{ scale: 1.02 }}
-                  className="bg-card/30 border-2 border-muted/30 p-6 backdrop-blur-sm hover:border-primary/50 transition-all duration-300"
+                  initial={{ opacity: 0, y: 30, rotateY: -20 }}
+                  whileInView={{ 
+                    opacity: 1, 
+                    y: 0,
+                    rotateY: 0,
+                    marginTop: index > 0 ? `-${index * 20}px` : 0
+                  }}
+                  viewport={{ once: true }}
+                  transition={{ 
+                    delay: index * 0.15, 
+                    duration: 0.6,
+                    ease: "easeOut"
+                  }}
+                  whileHover={{ 
+                    scale: 1.05,
+                    y: -10,
+                    boxShadow: "0 20px 40px rgba(255, 0, 255, 0.3)",
+                    marginTop: 0
+                  }}
+                  style={{ perspective: "1200px" }}
+                  className="bg-card/30 border-2 border-muted/30 p-6 backdrop-blur-sm hover:border-primary/50 transition-all duration-300 relative z-10 cursor-pointer"
                 >
                   <h4 className="text-lg font-serif font-bold mb-4 text-primary">{cert.title}</h4>
                   <div className="space-y-2">
@@ -80,7 +99,7 @@ export default function Certifications() {
             </div>
           </motion.div>
 
-          {/* Achievements */}
+          {/* Achievements with Card Stacking */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -94,12 +113,31 @@ export default function Certifications() {
               </h3>
             </div>
 
-            <div className="space-y-6">
+            <div className="space-y-6 relative">
               {achievements.map((achievement, index) => (
                 <motion.div
                   key={index}
-                  whileHover={{ scale: 1.02 }}
-                  className="bg-card/30 border-2 border-accent/30 p-6 backdrop-blur-sm hover:border-accent transition-all duration-300"
+                  initial={{ opacity: 0, y: 30, rotateY: -20 }}
+                  whileInView={{ 
+                    opacity: 1, 
+                    y: 0,
+                    rotateY: 0,
+                    marginTop: index > 0 ? `-${index * 20}px` : 0
+                  }}
+                  viewport={{ once: true }}
+                  transition={{ 
+                    delay: 0.1 + index * 0.15, 
+                    duration: 0.6,
+                    ease: "easeOut"
+                  }}
+                  whileHover={{ 
+                    scale: 1.05,
+                    y: -10,
+                    boxShadow: "0 20px 40px rgba(0, 255, 136, 0.3)",
+                    marginTop: 0
+                  }}
+                  style={{ perspective: "1200px" }}
+                  className="bg-card/30 border-2 border-accent/30 p-6 backdrop-blur-sm hover:border-accent transition-all duration-300 relative z-10 cursor-pointer"
                 >
                   <h4 className="text-lg font-serif font-bold mb-2 text-accent">{achievement.title}</h4>
                   <p className="text-sm font-mono text-muted-foreground">{achievement.detail}</p>
