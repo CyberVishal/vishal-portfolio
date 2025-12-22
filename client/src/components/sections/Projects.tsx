@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ExternalLink, Github } from "lucide-react";
+import { ProjectCard } from "@/components/3d/ProjectCard";
 
 const projects = [
   {
@@ -48,51 +48,18 @@ export default function Projects() {
           </h2>
         </motion.div>
 
-        {/* Projects */}
-        <div className="space-y-6 mb-20">
+        {/* 3D Project Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-20">
           {projects.map((project, index) => (
-            <motion.div
+            <ProjectCard
               key={project.id}
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              className="group relative border-l-2 border-primary pl-6 py-6 cursor-pointer hover:border-secondary transition-all duration-300"
-            >
-              <div className="absolute left-0 top-8 w-3 h-3 bg-primary group-hover:bg-secondary transition-all duration-300 -translate-x-1.5" />
-
-              <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                <div className="flex-1">
-                  <h3 className="text-2xl md:text-3xl font-serif font-bold mb-2 group-hover:text-primary transition-colors">
-                    {project.title}
-                  </h3>
-                  <p className="text-sm font-mono text-muted-foreground mb-4">
-                    {project.description}
-                  </p>
-                  <div className="flex gap-3 flex-wrap mb-4">
-                    <span className="inline-block px-3 py-1 border border-secondary/50 text-xs uppercase font-mono text-secondary">
-                      {project.category}
-                    </span>
-                    <span className="inline-block px-3 py-1 bg-accent/20 border border-accent text-xs uppercase font-mono text-accent">
-                      {project.status}
-                    </span>
-                    {project.tech.map((t) => (
-                      <span key={t} className="inline-block px-3 py-1 border border-muted/50 text-xs font-mono text-muted-foreground">
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <motion.a
-                  whileHover={{ scale: 1.1 }}
-                  href="#"
-                  className="flex-shrink-0 p-3 border-2 border-primary text-primary hover:bg-primary hover:text-background transition-all duration-300"
-                >
-                  <Github className="w-5 h-5" />
-                </motion.a>
-              </div>
-            </motion.div>
+              title={project.title}
+              category={project.category}
+              status={project.status}
+              description={project.description}
+              tech={project.tech}
+              index={index}
+            />
           ))}
         </div>
 
@@ -111,8 +78,12 @@ export default function Projects() {
             {coursework.map((course, index) => (
               <motion.div
                 key={index}
-                whileHover={{ scale: 1.02 }}
-                className="px-6 py-4 border border-secondary/50 text-sm font-mono text-secondary hover:bg-secondary/10 transition-all duration-300"
+                whileHover={{ 
+                  scale: 1.05,
+                  boxShadow: "0 0 20px #ff00ff",
+                  borderColor: "rgba(255, 0, 255, 0.8)",
+                }}
+                className="px-6 py-4 border border-secondary/50 text-sm font-mono text-secondary hover:bg-secondary/10 transition-all duration-300 cursor-default"
               >
                 ▸ {course}
               </motion.div>

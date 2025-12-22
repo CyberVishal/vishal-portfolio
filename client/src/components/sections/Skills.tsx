@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Code2, Network, Database } from "lucide-react";
 
@@ -23,6 +24,136 @@ const skillCategories = [
 ];
 
 const softSkills = ["Communication", "Teamwork", "Adaptability", "Leadership", "Problem Solving"];
+
+interface SkillCardProps {
+  icon: React.ElementType;
+  title: string;
+  skills: string[];
+  color: string;
+  index: number;
+}
+
+function SkillCard({ icon: Icon, title, skills, color, index }: SkillCardProps) {
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const [isHovered, setIsHovered] = useState(false);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!isHovered) return;
+    
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width;
+    const y = (e.clientY - rect.top) / rect.height;
+    
+    setMousePosition({ x, y });
+  };
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20, rotateX: 20 }}
+      whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+      viewport={{ once: true }}
+      transition={{ delay: index * 0.1, duration: 0.6 }}
+      onMouseMove={handleMouseMove}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => {
+        setIsHovered(false);
+        setMousePosition({ x: 0.5, y: 0.5 });
+      }}
+      style={{
+        perspective: "1200px",
+      }}
+      className="group h-full"
+    >
+      <motion.div
+        animate={{
+          rotateX: isHovered ? (mousePosition.y - 0.5) * 15 : 0,
+          rotateY: isHovered ? (mousePosition.x - 0.5) * -15 : 0,
+          z: isHovered ? 60 : 0,
+        }}
+        transition={{ type: "spring", stiffness: 400, damping: 40 }}
+        style={{
+          transformStyle: "preserve-3d",
+        }}
+        className="relative h-full"
+      >
+        {/* Glow Background */}
+        <motion.div
+          animate={{
+            opacity: isHovered ? 0.6 : 0.2,
+            scale: isHovered ? 1.15 : 1,
+          }}
+          className="absolute inset-0 rounded-lg blur-xl"
+          style={{ backgroundColor: color }}
+        />
+
+        {/* Main Card */}
+        <div className="relative h-full border-2 border-muted/20 group-hover:border-primary/80 transition-all duration-300 p-8 bg-background/80 backdrop-blur-sm rounded-lg overflow-hidden">
+          {/* Icon */}
+          <motion.div
+            animate={{
+              scale: isHovered ? 1.2 : 1,
+              rotateZ: isHovered ? 10 : 0,
+            }}
+            className="mb-6"
+          >
+            <Icon
+              className="w-12 h-12 transition-all duration-300"
+              style={{ color: color as string }}
+              strokeWidth={1.5}
+            />
+          </motion.div>
+
+          {/* Title */}
+          <h3 className="text-xl font-serif font-bold mb-6 uppercase tracking-wider group-hover:text-primary transition-colors">
+            {title}
+          </h3>
+
+          {/* Skills List */}
+          <div className="space-y-3">
+            {skills.map((skill, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, x: -10 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 + i * 0.05 }}
+                className="flex items-center gap-3 group/skill"
+              >
+                <motion.span
+                  animate={{
+                    color: isHovered ? color : "#00ffff",
+                    scale: isHovered ? 1.2 : 1,
+                  }}
+                  className="text-lg group-hover/skill:scale-125 transition-transform"
+                >
+                  ▸
+                </motion.span>
+                <span
+                  className="text-sm text-muted-foreground font-mono group-hover/skill:text-primary transition-colors"
+                  style={{
+                    color: isHovered ? color : "inherit",
+                  }}
+                >
+                  {skill}
+                </span>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Shimmer Effect */}
+          <motion.div
+            animate={{
+              opacity: isHovered ? 1 : 0,
+              x: isHovered ? (mousePosition.x * 100 - 50) : 0,
+            }}
+            className="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent opacity-0 -skew-x-12"
+            style={{ pointerEvents: "none" }}
+          />
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+}
 
 export default function Skills() {
   return (
@@ -50,32 +181,14 @@ export default function Skills() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
           {skillCategories.map((category, index) => (
-            <motion.div
+            <SkillCard
               key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              className="group relative"
-            >
-              <div className="absolute inset-0 border-2 border-muted/20 group-hover:border-primary/50 transition-all duration-300" />
-              <div className="p-8 relative z-10 bg-background/50 backdrop-blur-sm">
-                <category.icon
-                  className="w-12 h-12 mb-6 transition-all duration-300"
-                  style={{ color: category.color }}
-                  strokeWidth={1.5}
-                />
-                <h3 className="text-xl font-serif font-bold mb-6 uppercase tracking-wider">{category.title}</h3>
-                <div className="space-y-3">
-                  {category.skills.map((skill, i) => (
-                    <div key={i} className="flex items-center gap-3">
-                      <span className="text-secondary">▸</span>
-                      <span className="text-sm text-muted-foreground font-mono">{skill}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
+              icon={category.icon}
+              title={category.title}
+              skills={category.skills}
+              color={category.color}
+              index={index}
+            />
           ))}
         </div>
 
@@ -91,8 +204,12 @@ export default function Skills() {
             {softSkills.map((skill, index) => (
               <motion.div
                 key={index}
-                whileHover={{ scale: 1.05 }}
-                className="px-4 py-3 border border-secondary/50 text-center text-sm font-mono text-secondary hover:bg-secondary/10 transition-all duration-300"
+                whileHover={{ 
+                  scale: 1.1,
+                  boxShadow: "0 0 20px #00ffff",
+                  backgroundColor: "rgba(0, 255, 255, 0.1)",
+                }}
+                className="px-4 py-3 border border-secondary/50 text-center text-sm font-mono text-secondary hover:bg-secondary/10 transition-all duration-300 cursor-default"
               >
                 {skill}
               </motion.div>
