@@ -3,6 +3,7 @@ import Navbar from "@/components/layout/Navbar";
 import Hero from "@/components/sections/Hero";
 import PageTransition from "@/components/PageTransition";
 import Skills from "@/components/sections/Skills";
+import SoftSkills from "@/components/sections/SoftSkills";
 import Projects from "@/components/sections/Projects";
 import Experience from "@/components/sections/Experience";
 import ReverseShellAnimation from "@/components/ReverseShellAnimation";
@@ -22,6 +23,9 @@ export default function Home() {
         <Hero />
         <PageTransition>
           <Skills />
+        </PageTransition>
+        <PageTransition>
+          <SoftSkills />
         </PageTransition>
         <PageTransition>
           <Projects />

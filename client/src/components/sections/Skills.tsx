@@ -23,7 +23,6 @@ const skillCategories = [
   },
 ];
 
-const softSkills = ["Communication", "Teamwork", "Adaptability", "Leadership", "Problem Solving"];
 
 interface SkillCardProps {
   icon: React.ElementType;
@@ -192,30 +191,6 @@ export default function Skills() {
           ))}
         </div>
 
-        {/* Soft Skills */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="bg-card/30 border-2 border-muted/30 p-8 backdrop-blur-sm"
-        >
-          <h3 className="text-2xl font-serif font-bold mb-6 uppercase tracking-wider">SOFT SKILLS</h3>
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-            {softSkills.map((skill, index) => (
-              <motion.div
-                key={index}
-                whileHover={{ 
-                  scale: 1.1,
-                  boxShadow: "0 0 20px #00ffff",
-                  backgroundColor: "rgba(0, 255, 255, 0.1)",
-                }}
-                className="px-4 py-3 border border-secondary/50 text-center text-sm font-mono text-secondary hover:bg-secondary/10 transition-all duration-300 cursor-default"
-              >
-                {skill}
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
       </div>
     </section>
   );
