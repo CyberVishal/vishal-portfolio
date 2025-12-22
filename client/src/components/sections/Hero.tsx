@@ -120,7 +120,7 @@ export default function Hero() {
             className="flex justify-center gap-6"
           >
             <a
-              href="https://github.com"
+              href="https://github.com/CyberVishal"
               target="_blank"
               rel="noopener noreferrer"
               className="p-3 border-2 border-primary text-primary hover:bg-primary hover:text-background transition-all duration-300"
@@ -128,7 +128,7 @@ export default function Hero() {
               <Github className="w-5 h-5" />
             </a>
             <a
-              href="https://linkedin.com"
+              href="https://www.linkedin.com/in/vishal-tiwari-40b9491b0"
               target="_blank"
               rel="noopener noreferrer"
               className="p-3 border-2 border-secondary text-secondary hover:bg-secondary hover:text-background transition-all duration-300"

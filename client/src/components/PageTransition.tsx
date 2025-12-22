@@ -1,12 +1,24 @@
 import { motion } from "framer-motion";
+import { ReactNode } from "react";
 
-export default function PageTransition({ children }: { children: React.ReactNode }) {
+interface PageTransitionProps {
+  children: ReactNode;
+  delay?: number;
+}
+
+export default function PageTransition({ children, delay = 0 }: PageTransitionProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20, scale: 0.95 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: -20, scale: 0.95 }}
-      transition={{ duration: 0.5, ease: "easeInOut" }}
+      initial={{ opacity: 0, rotateX: 90, y: 100 }}
+      whileInView={{ opacity: 1, rotateX: 0, y: 0 }}
+      viewport={{ once: true, margin: "-100px" }}
+      transition={{
+        delay,
+        duration: 0.8,
+        ease: "easeOut",
+        rotateX: { duration: 0.6 },
+      }}
+      style={{ perspective: "1200px" }}
     >
       {children}
     </motion.div>

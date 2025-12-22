@@ -1,14 +1,14 @@
 import { useEffect } from "react";
 import Navbar from "@/components/layout/Navbar";
 import Hero from "@/components/sections/Hero";
-import SectionDivider from "@/components/SectionDivider";
+import PageTransition from "@/components/PageTransition";
 import Skills from "@/components/sections/Skills";
 import Projects from "@/components/sections/Projects";
 import Experience from "@/components/sections/Experience";
+import ReverseShellAnimation from "@/components/ReverseShellAnimation";
 import Certifications from "@/components/sections/Certifications";
 import Contact from "@/components/sections/Contact";
 import Footer from "@/components/layout/Footer";
-import DinosaurGame from "@/components/games/DinosaurGame";
 
 export default function Home() {
   useEffect(() => {
@@ -20,18 +20,24 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <SectionDivider />
-        <Skills />
-        <SectionDivider />
-        <Projects />
-        <SectionDivider />
-        <Experience />
-        <SectionDivider />
-        <DinosaurGame />
-        <SectionDivider />
-        <Certifications />
-        <SectionDivider />
-        <Contact />
+        <PageTransition>
+          <Skills />
+        </PageTransition>
+        <PageTransition>
+          <Projects />
+        </PageTransition>
+        <PageTransition>
+          <Experience />
+        </PageTransition>
+        <PageTransition>
+          <ReverseShellAnimation />
+        </PageTransition>
+        <PageTransition>
+          <Certifications />
+        </PageTransition>
+        <PageTransition>
+          <Contact />
+        </PageTransition>
       </main>
       <Footer />
     </div>
