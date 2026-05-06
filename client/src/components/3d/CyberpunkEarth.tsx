@@ -1,98 +1,129 @@
 import { useRef, useEffect } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
+import { Stars, useTexture } from "@react-three/drei";
 import * as THREE from "three";
 
 export function CyberpunkEarth() {
-  const earthRef = useRef<THREE.Group>(null);
-  const { scene } = useThree();
+  const earthGroupRef = useRef<THREE.Group>(null);
+  const cloudsRef = useRef<THREE.Mesh>(null);
+  
+  // Use high-quality dark earth textures for a cyberpunk look
+  const [colorMap, bumpMap, specularMap, cloudsMap] = useTexture([
+    "https://unpkg.com/three-globe/example/img/earth-dark.jpg",
+    "https://unpkg.com/three-globe/example/img/earth-topology.png",
+    "https://unpkg.com/three-globe/example/img/earth-water.png",
+    "https://raw.githubusercontent.com/mrdoob/three.js/master/examples/textures/planets/earth_clouds_1024.png"
+  ]);
+
+  const targetRotation = useRef({ x: 0, y: 0 });
+  const targetPosition = useRef({ z: 0 });
+  const currentScroll = useRef(0);
+  const { viewport } = useThree();
+  
+  const isMobile = viewport.width < 4;
+  // Center Earth for centered text layout
+  const basePosition = isMobile ? new THREE.Vector3(0, -1, 0) : new THREE.Vector3(0, 0, 0);
 
   useEffect(() => {
-    if (!earthRef.current) return;
-
-    // Create Earth sphere with procedural texture
-    const geometry = new THREE.IcosahedronGeometry(1.2, 32);
-    
-    // Create canvas texture for Earth
-    const canvas = document.createElement("canvas");
-    canvas.width = 2048;
-    canvas.height = 1024;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    // Background (space)
-    ctx.fillStyle = "#000000";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    // Create continents with cyberpunk colors
-    ctx.fillStyle = "#00ff88";
-    // Simple landmass simulation
-    for (let i = 0; i < 5; i++) {
-      const x = Math.random() * canvas.width;
-      const y = Math.random() * canvas.height;
-      ctx.beginPath();
-      ctx.ellipse(x, y, Math.random() * 200 + 100, Math.random() * 150 + 50, Math.random() * Math.PI, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    // Add neon grid overlay
-    ctx.strokeStyle = "#00ffff";
-    ctx.lineWidth = 1;
-    ctx.globalAlpha = 0.3;
-    for (let i = 0; i <= 10; i++) {
-      ctx.beginPath();
-      ctx.moveTo((i * canvas.width) / 10, 0);
-      ctx.lineTo((i * canvas.width) / 10, canvas.height);
-      ctx.stroke();
-      
-      ctx.beginPath();
-      ctx.moveTo(0, (i * canvas.height) / 10);
-      ctx.lineTo(canvas.width, (i * canvas.height) / 10);
-      ctx.stroke();
-    }
-    ctx.globalAlpha = 1;
-
-    const texture = new THREE.CanvasTexture(canvas);
-    const material = new THREE.MeshPhongMaterial({
-      map: texture,
-      emissive: 0x00ff88,
-      emissiveIntensity: 0.3,
-    });
-
-    const earth = new THREE.Mesh(geometry, material);
-    earthRef.current.add(earth);
-
-    // Add wireframe overlay
-    const wireframeGeometry = new THREE.IcosahedronGeometry(1.25, 32);
-    const wireframeMaterial = new THREE.LineBasicMaterial({
-      color: 0x00ffff,
-      transparent: true,
-      opacity: 0.4,
-    });
-    const wireframe = new THREE.LineSegments(wireframeGeometry, wireframeMaterial);
-    earthRef.current.add(wireframe);
-
-    // Add glow effect using multiple spheres
-    const glowGeometry = new THREE.IcosahedronGeometry(1.3, 16);
-    const glowMaterial = new THREE.MeshBasicMaterial({
-      color: 0xff00ff,
-      transparent: true,
-      opacity: 0.1,
-      wireframe: false,
-    });
-    const glow = new THREE.Mesh(glowGeometry, glowMaterial);
-    earthRef.current.add(glow);
+    // Initial scroll setup
+    currentScroll.current = window.scrollY;
   }, []);
 
-  useFrame(() => {
-    if (earthRef.current) {
-      earthRef.current.rotation.y += 0.0003;
-      earthRef.current.rotation.x += 0.00008;
-      
-      // Pulsing effect
-      const scale = 1 + Math.sin(Date.now() * 0.001) * 0.05;
-      earthRef.current.scale.set(scale, scale, scale);
+  useFrame((state, delta) => {
+    if (!earthGroupRef.current) return;
+
+    // Scroll calculations
+    const scrollY = window.scrollY;
+    const scrollDelta = scrollY - currentScroll.current;
+    currentScroll.current = scrollY;
+    
+    const isScrollingDown = scrollDelta > 0;
+    const isScrollingUp = scrollDelta < 0;
+
+    // Base rotation
+    let rotSpeed = 0.05;
+    
+    if (isScrollingDown) {
+      rotSpeed = 0.02; // Slower cinematic
+      targetPosition.current.z = 1.5; // Zoom IN
+      targetRotation.current.x += 0.01;
+    } else if (isScrollingUp) {
+      rotSpeed = 0.1; // Faster
+      targetPosition.current.z = -0.5; // Zoom OUT
+      targetRotation.current.x -= 0.01;
+    } else {
+      // Slowly return to base zoom if not scrolling
+      targetPosition.current.z = THREE.MathUtils.lerp(targetPosition.current.z, 0, 0.02);
+    }
+
+    targetRotation.current.y += rotSpeed * delta;
+
+    // Mouse parallax
+    const mouseX = (state.pointer.x * Math.PI) / 6;
+    const mouseY = (state.pointer.y * Math.PI) / 6;
+
+    // Smoothly interpolate rotations
+    earthGroupRef.current.rotation.y = THREE.MathUtils.lerp(
+      earthGroupRef.current.rotation.y,
+      targetRotation.current.y + mouseX * 0.15,
+      0.05
+    );
+    earthGroupRef.current.rotation.x = THREE.MathUtils.lerp(
+      earthGroupRef.current.rotation.x,
+      targetRotation.current.x - mouseY * 0.15,
+      0.05
+    );
+
+    // Smoothly interpolate position (zoom & base position)
+    earthGroupRef.current.position.x = THREE.MathUtils.lerp(earthGroupRef.current.position.x, basePosition.x + mouseX * 0.5, 0.05);
+    earthGroupRef.current.position.y = THREE.MathUtils.lerp(earthGroupRef.current.position.y, basePosition.y + mouseY * 0.5, 0.05);
+    earthGroupRef.current.position.z = THREE.MathUtils.lerp(earthGroupRef.current.position.z, basePosition.z + targetPosition.current.z, 0.05);
+
+    // Animate clouds independently
+    if (cloudsRef.current) {
+      cloudsRef.current.rotation.y += 0.03 * delta;
     }
   });
 
-  return <group ref={earthRef} />;
+  return (
+    <group ref={earthGroupRef}>
+      {/* Background Stars */}
+      <Stars radius={100} depth={50} count={5000} factor={4} saturation={0} fade speed={1} />
+      
+      {/* Atmosphere Glow / Rim Light */}
+      <mesh>
+        <sphereGeometry args={[1.3, 64, 64]} />
+        <meshBasicMaterial color="#00ffff" transparent opacity={0.1} blending={THREE.AdditiveBlending} side={THREE.BackSide} />
+      </mesh>
+
+      {/* Main Earth Sphere */}
+      <mesh>
+        <sphereGeometry args={[1.2, 64, 64]} />
+        <meshPhongMaterial
+          map={colorMap}
+          bumpMap={bumpMap}
+          bumpScale={0.02}
+          specularMap={specularMap}
+          specular={new THREE.Color("#ff00ff")} // Cyberpunk pink specular
+          emissive={new THREE.Color("#00ffff")} // Neon cyan emissive tint
+          emissiveMap={colorMap}
+          emissiveIntensity={0.6}
+          shininess={50}
+        />
+      </mesh>
+
+      {/* Cloud Layer */}
+      <mesh ref={cloudsRef}>
+        <sphereGeometry args={[1.22, 64, 64]} />
+        <meshPhongMaterial
+          map={cloudsMap}
+          transparent
+          opacity={0.3}
+          blending={THREE.AdditiveBlending}
+          side={THREE.DoubleSide}
+          depthWrite={false}
+        />
+      </mesh>
+    </group>
+  );
 }
