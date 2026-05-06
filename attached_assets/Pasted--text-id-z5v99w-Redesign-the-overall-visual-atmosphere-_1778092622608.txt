@@ -1,0 +1,99 @@
+```text id="z5v99w"
+Redesign the overall visual atmosphere of the Prime Landing portfolio to feel like a premium futuristic space-tech cybersecurity interface instead of a grid-based cyberpunk screen.
+
+Main Changes:
+
+1. Remove Existing Grid Overlay
+- Completely remove the glowing grid/background lines currently visible across the site.
+- Eliminate the retro synthwave grid aesthetic.
+- Replace it with a realistic deep-space environment.
+
+2. New Space Environment
+Create a cinematic outer-space themed background:
+- dark cosmic atmosphere
+- distant nebula clouds
+- subtle stars
+- floating particles
+- soft volumetric lighting
+- atmospheric depth/fog
+- occasional glow accents
+- premium sci-fi feeling
+
+The background should feel immersive, minimal, and modern — not cluttered.
+
+3. Hero Section Earth Upgrade
+Keep the interactive Earth model but improve immersion:
+- realistic Earth textures
+- atmospheric glow
+- rotating clouds
+- cinematic lighting
+- subtle blue/cyan neon accents
+- smooth camera motion
+- space reflections
+
+4. Replace Rotating 3D Squares in Skills/Traits Section
+Currently there are generic rotating cubes/shapes under sections like:
+- Teamwork
+- Communication
+- Adaptability
+- Problem Solving
+- Leadership
+- Creativity
+
+Replace those generic objects with realistic thematic 3D models related to each skill.
+
+Examples:
+- Communication:
+  futuristic holographic communication device, satellite network, floating digital signal nodes, voice-wave hologram
+
+- Teamwork:
+  connected human holograms, synchronized robotic units, collaborative digital interface
+
+- Adaptability:
+  transforming modular tech object, morphing AI structure, shifting holographic system
+
+- Problem Solving:
+  futuristic AI core, neural processor visualization, data-analysis hologram
+
+- Leadership:
+  central command hologram, strategic control interface, captain-style digital dashboard
+
+- Creativity:
+  floating abstract energy sculpture, dynamic generative hologram art
+
+5. Animation Requirements
+- All models should have smooth idle animation
+- subtle floating motion
+- cinematic rotation
+- soft glow effects
+- hover interactions
+- smooth transitions between sections
+- no stiff movement
+
+6. Technical Requirements
+- Use React Three Fiber + Drei
+- Optimize models and textures for performance
+- Maintain smooth FPS
+- Mobile responsive
+- Keep lighting balanced and realistic
+- Use postprocessing carefully (bloom, glow, ambient effects)
+
+7. Design Direction
+Overall feeling should be:
+- futuristic
+- elite cybersecurity engineer portfolio
+- space-tech inspired
+- immersive and cinematic
+- modern AAA-quality UI
+- premium and professional
+- clean but visually impressive
+
+Avoid:
+- old retro grids
+- low-quality glowing cubes
+- repetitive shapes
+- cluttered effects
+- childish animations
+
+The final experience should feel like a next-generation interactive portfolio for an advanced cybersecurity engineer working with AI, space-tech, and futuristic systems.
+```

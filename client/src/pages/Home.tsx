@@ -10,6 +10,7 @@ import ReverseShellAnimation from "@/components/ReverseShellAnimation";
 import Certifications from "@/components/sections/Certifications";
 import Contact from "@/components/sections/Contact";
 import Footer from "@/components/layout/Footer";
+import SpaceBackground from "@/components/3d/SpaceBackground";
 
 export default function Home() {
   useEffect(() => {
@@ -18,8 +19,9 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-primary/50 font-mono">
+      <SpaceBackground />
       <Navbar />
-      <main>
+      <main className="relative z-10">
         <Hero />
         <PageTransition>
           <Skills />
