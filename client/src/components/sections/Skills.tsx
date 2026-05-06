@@ -78,15 +78,26 @@ function SkillCard({ icon: Icon, title, skills, color, index }: SkillCardProps) 
         {/* Glow Background */}
         <motion.div
           animate={{
-            opacity: isHovered ? 0.3 : 0.1,
-            scale: isHovered ? 1.1 : 1,
+            opacity: isHovered ? 0.5 : 0.1,
+            scale: isHovered ? 1.05 : 1,
           }}
-          className="absolute inset-0 rounded-lg blur-xl"
+          className="absolute inset-0 rounded-xl blur-xl transition-all duration-500"
           style={{ backgroundColor: color }}
         />
 
         {/* Main Card */}
-        <div className="relative h-full border-2 border-muted/20 group-hover:border-primary/80 transition-all duration-300 p-8 bg-background/80 backdrop-blur-sm rounded-lg overflow-hidden">
+        <motion.div 
+          animate={{
+            y: isHovered ? -10 : 0,
+            scale: isHovered ? 1.02 : 1,
+            boxShadow: isHovered 
+              ? `0 0 25px ${color}40, inset 0 0 15px ${color}20` 
+              : `0 0 0px ${color}00, inset 0 0 0px ${color}00`,
+            borderColor: isHovered ? color : "rgba(255,255,255,0.05)",
+          }}
+          transition={{ duration: 0.3 }}
+          className="relative h-full border p-8 bg-[#0a0a12]/90 backdrop-blur-xl rounded-xl overflow-hidden"
+        >
           {/* Icon */}
           <motion.div
             animate={{
@@ -128,9 +139,9 @@ function SkillCard({ icon: Icon, title, skills, color, index }: SkillCardProps) 
                   ▸
                 </motion.span>
                 <span
-                  className="text-sm text-muted-foreground font-mono group-hover/skill:text-primary transition-colors"
+                  className="text-sm text-muted-foreground font-mono transition-colors"
                   style={{
-                    color: isHovered ? color : "inherit",
+                    color: isHovered ? "#ffffff" : "inherit",
                   }}
                 >
                   {skill}
@@ -138,17 +149,7 @@ function SkillCard({ icon: Icon, title, skills, color, index }: SkillCardProps) 
               </motion.div>
             ))}
           </div>
-
-          {/* Shimmer Effect */}
-          <motion.div
-            animate={{
-              opacity: isHovered ? 1 : 0,
-              x: isHovered ? (mousePosition.x * 100 - 50) : 0,
-            }}
-            className="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent opacity-0 -skew-x-12"
-            style={{ pointerEvents: "none" }}
-          />
-        </div>
+        </motion.div>
       </motion.div>
     </motion.div>
   );

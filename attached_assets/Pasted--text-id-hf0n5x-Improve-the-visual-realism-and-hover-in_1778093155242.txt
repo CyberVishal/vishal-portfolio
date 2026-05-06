@@ -1,0 +1,113 @@
+```text id="hf0n5x"
+Improve the visual realism and hover interactions of the Prime Landing portfolio to achieve a premium cinematic space-tech experience.
+
+1. Realistic Space Background
+The current stars/background still feel flat and artificial.
+
+Upgrade the entire background into a more realistic deep-space environment:
+
+Requirements:
+- realistic small distant stars
+- multiple star depth layers
+- subtle star twinkling animation
+- cinematic nebula fog
+- atmospheric cosmic dust
+- soft moving particles
+- realistic dark-space gradients
+- subtle blue/purple/cyan space glow
+- depth/parallax effect while scrolling or moving mouse
+
+Avoid:
+- repetitive fake stars
+- flat white dots
+- retro grid aesthetics
+- oversaturated effects
+
+The background should feel immersive like:
+- Interstellar
+- modern sci-fi movie interfaces
+- premium AAA space environments
+
+2. Earth Realism Upgrade
+The Earth in the hero section currently looks too faint/artificial.
+
+Make the globe significantly more realistic and visible:
+- high-quality Earth textures
+- realistic continents and oceans
+- cloud layer animation
+- atmospheric glow around edges
+- subtle night-city lights
+- cinematic reflections
+- smooth realistic rotation
+- proper shadowing
+- realistic scale and lighting
+
+Add:
+- soft cyan/purple rim light
+- slight bloom effect
+- space reflection highlights
+
+Earth should feel premium and cinematic, not like a simple sphere.
+
+3. Remove White Hover Overlay Bug
+Currently when hovering over cards like:
+- Languages & Tools
+- Cybersecurity
+- Databases & Cloud
+
+a bright white overlay/gradient appears which makes text unreadable.
+
+Completely remove this white hover effect.
+
+DO NOT use:
+- white overlays
+- bright center glow
+- opacity wash
+- grey shine effect
+
+4. Replace Hover Effect with Neon Edge Glow
+Instead of white hover overlay:
+
+Create a premium neon-border hover interaction.
+
+Hover Requirements:
+- animated neon glow around card edges only
+- cyberpunk cyan/purple/green glow
+- border pulse effect
+- subtle outer glow
+- smooth transition
+- maintain full text readability
+- card background remains dark
+- slight elevation/floating effect on hover
+
+Effect inspiration:
+- futuristic HUD interfaces
+- high-end gaming UI
+- cybersecurity dashboards
+- holographic control panels
+
+5. Card Interaction Improvements
+On hover:
+- slight upward floating motion
+- soft bloom around border
+- subtle scale increase
+- smooth lighting animation across edges
+- preserve dark premium aesthetic
+
+Do NOT:
+- flash white
+- reduce readability
+- blur text
+- use heavy gradients
+
+6. Technical Requirements
+- Use React Three Fiber + Drei where needed
+- Maintain high FPS
+- Optimize particles and lighting
+- Use postprocessing carefully
+- Ensure mobile responsiveness
+- Smooth transitions and animations
+
+Final Goal:
+The portfolio should feel like an elite futuristic cybersecurity command interface floating in realistic outer space with cinematic visuals, immersive lighting, and premium interactions.
+```

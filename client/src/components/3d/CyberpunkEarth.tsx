@@ -90,10 +90,16 @@ export function CyberpunkEarth() {
       {/* Background Stars */}
       <Stars radius={100} depth={50} count={5000} factor={4} saturation={0} fade speed={1} />
       
-      {/* Atmosphere Glow / Rim Light */}
+      {/* Atmosphere / Outer Glow */}
       <mesh>
-        <sphereGeometry args={[1.3, 64, 64]} />
-        <meshBasicMaterial color="#00ffff" transparent opacity={0.1} blending={THREE.AdditiveBlending} side={THREE.BackSide} />
+        <sphereGeometry args={[1.35, 64, 64]} />
+        <meshPhongMaterial color="#00ffff" transparent opacity={0.1} blending={THREE.AdditiveBlending} side={THREE.BackSide} depthWrite={false} />
+      </mesh>
+      
+      {/* Inner Rim Light */}
+      <mesh>
+        <sphereGeometry args={[1.25, 64, 64]} />
+        <meshPhongMaterial color="#ff00ff" transparent opacity={0.15} blending={THREE.AdditiveBlending} side={THREE.BackSide} depthWrite={false} />
       </mesh>
 
       {/* Main Earth Sphere */}
@@ -102,13 +108,13 @@ export function CyberpunkEarth() {
         <meshPhongMaterial
           map={colorMap}
           bumpMap={bumpMap}
-          bumpScale={0.02}
+          bumpScale={0.03}
           specularMap={specularMap}
           specular={new THREE.Color("#ff00ff")} // Cyberpunk pink specular
           emissive={new THREE.Color("#00ffff")} // Neon cyan emissive tint
           emissiveMap={colorMap}
-          emissiveIntensity={0.6}
-          shininess={50}
+          emissiveIntensity={0.8}
+          shininess={60}
         />
       </mesh>
 
@@ -118,7 +124,7 @@ export function CyberpunkEarth() {
         <meshPhongMaterial
           map={cloudsMap}
           transparent
-          opacity={0.3}
+          opacity={0.4}
           blending={THREE.AdditiveBlending}
           side={THREE.DoubleSide}
           depthWrite={false}
