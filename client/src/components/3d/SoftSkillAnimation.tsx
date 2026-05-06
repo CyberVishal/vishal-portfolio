@@ -221,7 +221,7 @@ function ProblemSolvingCore() {
   const groupRef = useRef<THREE.Group>(null);
   const particlesRef = useRef<THREE.Points>(null);
 
-  const particlesCount = 200;
+  const particlesCount = 50; // Optimized count
   const positions = useMemo(() => {
     const pos = new Float32Array(particlesCount * 3);
     for (let i = 0; i < particlesCount; i++) {
@@ -246,12 +246,12 @@ function ProblemSolvingCore() {
   return (
     <group>
       <group ref={groupRef}>
-        <Icosahedron args={[0.4, 1]}>
+        <Icosahedron args={[0.4, 0]}>
           <HolographicMaterial color="#00ff88" opacity={0.3} />
         </Icosahedron>
-        <Icosahedron args={[0.2, 0]}>
+        <Octahedron args={[0.2, 0]}>
           <SolidNeonMaterial color="#ffffff" />
-        </Icosahedron>
+        </Octahedron>
       </group>
 
       <points ref={particlesRef}>
@@ -263,7 +263,7 @@ function ProblemSolvingCore() {
             itemSize={3}
           />
         </bufferGeometry>
-        <pointsMaterial size={0.02} color="#00ffff" transparent opacity={0.6} blending={THREE.AdditiveBlending} />
+        <pointsMaterial size={0.03} color="#00ffff" transparent opacity={0.6} blending={THREE.AdditiveBlending} />
       </points>
     </group>
   );
@@ -288,7 +288,7 @@ export default function SoftSkillAnimation({ type }: SkillAnimationProps) {
   };
 
   return (
-    <Canvas camera={{ position: [0, 0, 2.5], fov: 45 }} style={{ height: "100%", minHeight: "250px" }} dpr={[1, 2]}>
+    <Canvas camera={{ position: [0, 0, 2.5], fov: 45 }} style={{ height: "100%", minHeight: "250px" }} dpr={[1, 1.5]} performance={{ min: 0.5 }}>
       <ambientLight intensity={0.2} />
       <pointLight position={[5, 5, 5]} intensity={2} color="#00ffff" />
       <pointLight position={[-5, -5, 5]} intensity={1.5} color="#ff00ff" />

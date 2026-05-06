@@ -1,0 +1,108 @@
+```text id="7n4dd7"
+Optimize the entire Prime Landing portfolio for significantly faster loading speed, smoother rendering, and better performance without reducing the premium futuristic visual quality.
+
+Current Problem:
+The website takes too long to load and heavy animations/models/effects are slowing down the experience.
+
+Goal:
+Maintain the cinematic cyberpunk/space-tech aesthetic while making the site feel lightweight, responsive, and optimized like a professional production-grade portfolio.
+
+1. Optimize 3D Rendering Performance
+Reduce GPU and CPU load from React Three Fiber scenes.
+
+Requirements:
+- Reduce unnecessary render loops
+- Use demand-based rendering where possible
+- Reduce polygon count of models
+- Optimize geometries and materials
+- Reuse materials/textures
+- Use instancing for repeated particles/stars
+- Lazy-load heavy 3D components
+- Dispose unused textures/materials properly
+- Avoid excessive realtime calculations
+
+2. Optimize Earth Model
+The Earth should remain realistic but lightweight.
+
+Requirements:
+- compressed textures
+- optimized texture resolution
+- reduce unnecessary shadow calculations
+- reduce heavy postprocessing
+- maintain smooth rotation
+- keep visual quality balanced with performance
+
+3. Optimize Space Background
+Current background effects are too heavy.
+
+Improve performance by:
+- reducing particle count intelligently
+- using lightweight starfield techniques
+- reducing overdraw
+- minimizing excessive glow layers
+- using subtle effects instead of dense effects
+- lowering expensive blur/bloom calculations
+
+4. Optimize Hover Effects
+Hover interactions should remain premium but lightweight.
+
+Requirements:
+- use CSS transforms instead of expensive filters
+- reduce heavy blur/glow calculations
+- avoid large animated gradients
+- use GPU-accelerated transitions
+- keep animations smooth at 60 FPS
+
+5. Lazy Loading & Code Splitting
+Implement:
+- lazy loading for sections
+- dynamic imports for heavy components
+- split large bundles
+- defer non-critical effects
+- load hero section first
+- load secondary animations only after initial render
+
+6. Optimize Assets
+- compress images
+- use WebP/optimized formats
+- reduce unused assets
+- preload only critical assets
+- remove unused libraries/packages
+- optimize fonts and icon loading
+
+7. Improve Initial Page Load
+Requirements:
+- fast first paint
+- smooth initial animation
+- avoid blocking rendering
+- prioritize visible content
+- minimize layout shifts
+
+8. Mobile Optimization
+Ensure excellent performance on:
+- mobile devices
+- lower-end laptops
+- integrated GPUs
+
+9. Maintain Visual Quality
+Do NOT completely remove:
+- futuristic atmosphere
+- realistic stars
+- neon effects
+- smooth animations
+- Earth interaction
+
+Instead:
+Create a balanced AAA-style optimized experience that feels premium but fast.
+
+10. Final Target
+The final portfolio should:
+- load quickly
+- feel smooth immediately
+- maintain high FPS
+- avoid lag during scrolling
+- avoid stutters during hover animations
+- feel production-grade and optimized
+
+Prioritize performance engineering and rendering optimization while preserving the cinematic cybersecurity space aesthetic.
+```
