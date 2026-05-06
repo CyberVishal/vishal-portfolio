@@ -4,19 +4,23 @@ import { ProjectCard } from "@/components/3d/ProjectCard";
 const projects = [
   {
     id: 1,
-    title: "PASSWORD CHECKER",
-    category: "SECURITY TOOL",
-    status: "COMPLETE",
-    description: "Python tool to analyze password strength and suggest security improvements for enhanced protection.",
-    tech: ["Python", "Security Analysis"],
+    title: "MCP ETHICS",
+    category: "AI ETHICAL HACKING",
+    status: "DEPLOYED",
+    description: "Built and deployed an AI-powered ethical hacking control panel featuring a real-time command console, session-based architecture, and plugin extensibility.",
+    tech: ["Node.js", "Express", "SQLite", "Render"],
+    githubUrl: "https://github.com/CyberVishal/mcp-ethics",
+    demoUrl: "https://mcp-ethics.onrender.com"
   },
   {
     id: 2,
-    title: "PORT SCANNER",
-    category: "NETWORK UTILITY",
-    status: "COMPLETE",
-    description: "Python utility to scan target IPs for open ports and identify active services on network.",
-    tech: ["Python", "Networking", "Cybersecurity"],
+    title: "MY PORTFOLIO",
+    category: "FUTURISTIC WEB",
+    status: "DEPLOYED",
+    description: "Designed and developed a cinematic next-generation cybersecurity portfolio with immersive space-tech visuals, interactive animations, and modern web performance optimization.",
+    tech: ["React", "Three.js", "TypeScript", "Tailwind"],
+    githubUrl: "https://github.com/CyberVishal/my-portfolio",
+    demoUrl: "https://my-portfolio-five-sepia-68.vercel.app/"
   },
 ];
 
@@ -59,6 +63,8 @@ export default function Projects() {
               description={project.description}
               tech={project.tech}
               index={index}
+              githubUrl={project.githubUrl}
+              demoUrl={project.demoUrl}
             />
           ))}
         </div>

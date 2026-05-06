@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Github } from "lucide-react";
+import { Github, ExternalLink } from "lucide-react";
 
 interface ProjectCardProps {
   title: string;
@@ -9,6 +9,8 @@ interface ProjectCardProps {
   description: string;
   tech: string[];
   index: number;
+  githubUrl?: string;
+  demoUrl?: string;
 }
 
 export function ProjectCard({
@@ -18,6 +20,8 @@ export function ProjectCard({
   description,
   tech,
   index,
+  githubUrl,
+  demoUrl
 }: ProjectCardProps) {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [isHovered, setIsHovered] = useState(false);
@@ -121,12 +125,30 @@ export function ProjectCard({
               ))}
             </div>
 
-            <motion.button
-              whileHover={{ scale: 1.1, boxShadow: "0 0 20px #ff00ff" }}
-              className="p-3 border-2 border-primary text-primary hover:bg-primary hover:text-background transition-all duration-300"
-            >
-              <Github className="w-5 h-5" />
-            </motion.button>
+            <div className="flex gap-4">
+              {githubUrl && (
+                <motion.a
+                  href={githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileHover={{ scale: 1.05, boxShadow: "0 0 20px rgba(255,0,255,0.6)" }}
+                  className="flex items-center gap-2 px-4 py-2 border-2 border-primary text-primary hover:bg-primary hover:text-background transition-all duration-300 font-mono text-sm uppercase"
+                >
+                  <Github className="w-4 h-4" /> Code
+                </motion.a>
+              )}
+              {demoUrl && (
+                <motion.a
+                  href={demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileHover={{ scale: 1.05, boxShadow: "0 0 20px rgba(0,255,255,0.6)" }}
+                  className="flex items-center gap-2 px-4 py-2 border-2 border-secondary text-secondary hover:bg-secondary hover:text-background transition-all duration-300 font-mono text-sm uppercase"
+                >
+                  <ExternalLink className="w-4 h-4" /> Live Demo
+                </motion.a>
+              )}
+            </div>
           </div>
         </motion.div>
       </motion.div>

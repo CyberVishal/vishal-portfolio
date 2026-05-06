@@ -1,0 +1,140 @@
+```text id="9jv3g1"
+Redesign and upgrade the "Deployed Systems" section of the Prime Landing portfolio to showcase real-world advanced cybersecurity and development projects with a premium futuristic presentation.
+
+Replace the existing placeholder/simple project cards with detailed high-end project showcase cards.
+
+==================================================
+PROJECT 1 — MCP ETHICS
+==================================================
+
+Project Title:
+MCP ETHICS — AI Ethical Hacking Control Panel
+
+Description:
+Built and deployed an AI-powered ethical hacking control panel featuring a real-time command console, session-based architecture, and plugin extensibility.
+
+The platform provides an interactive cybersecurity environment with a terminal-style UI for executing and managing operations efficiently.
+
+Key Features:
+- Real-time command execution console
+- Session-based interaction system
+- Plugin architecture for extensibility
+- Cloud deployment on Render
+- GitHub-integrated CI workflow
+- Interactive frontend with Node.js backend
+
+Tech Stack:
+Node.js, Express.js, JavaScript, SQLite, HTML, CSS, Render, GitHub
+
+Live Demo:
+https://mcp-ethics.onrender.com
+
+GitHub:
+https://github.com/CyberVishal/mcp-ethics
+
+Visual Requirements:
+- futuristic terminal-style UI card
+- animated command-line visuals
+- holographic cybersecurity aesthetic
+- neon cyberpunk accents
+- realistic glow interactions
+- subtle interactive motion
+- premium hover effects
+- GitHub + Live Demo action buttons
+- optional animated terminal background
+
+==================================================
+PROJECT 2 — MY PORTFOLIO
+==================================================
+
+Project Title:
+MY PORTFOLIO — Futuristic Cybersecurity Portfolio
+
+Description:
+Designed and developed a cinematic next-generation cybersecurity portfolio with immersive space-tech visuals, interactive animations, premium UI systems, and modern web performance optimization.
+
+The portfolio combines futuristic aesthetics with responsive engineering to create a highly immersive digital identity platform.
+
+Key Features:
+- Interactive futuristic UI
+- Realistic 3D Earth integration
+- Space-inspired cinematic design
+- Advanced hover interactions
+- Responsive modern frontend
+- Performance-optimized rendering
+- Premium animation system
+- Vercel deployment pipeline
+
+Tech Stack:
+Next.js, JavaScript, TypeScript, CSS, Vercel, GitHub
+
+Live Demo:
+https://my-portfolio-five-sepia-68.vercel.app/
+
+GitHub:
+https://github.com/CyberVishal/my-portfolio
+
+Visual Requirements:
+- cinematic futuristic card
+- animated holographic portfolio preview
+- glowing cyber UI effects
+- immersive neon accents
+- realistic floating animations
+- interactive futuristic interface elements
+- premium hover effects
+- GitHub + Live Demo buttons
+
+==================================================
+DESIGN & INTERACTION REQUIREMENTS
+==================================================
+
+1. Card Design
+- premium futuristic cybersecurity aesthetic
+- glassmorphism mixed with neon cyberpunk
+- dark-space themed background
+- subtle animated gradients
+- holographic border lighting
+- soft bloom effects
+- immersive depth
+
+2. Hover Interactions
+- smooth card elevation
+- animated neon edge glow
+- subtle scale increase
+- cinematic lighting response
+- no white overlays
+- maintain readability at all times
+
+3. Motion & Animation
+- smooth GPU-optimized animations
+- floating idle motion
+- soft particle interactions
+- subtle light sweeps only along borders
+- terminal-style micro animations
+
+4. Action Buttons
+Include:
+- Live Demo button
+- GitHub button
+
+Buttons should:
+- glow on hover
+- feel futuristic
+- include subtle animations
+- maintain premium readability
+
+5. Responsive Design
+- fully responsive
+- mobile optimized
+- maintain performance
+- preserve smooth interactions on lower-end devices
+
+6. Performance Optimization
+- lazy-load heavy visuals
+- optimize animations
+- reduce unnecessary renders
+- maintain fast loading speed
+
+7. Final Goal
+The "Deployed Systems" section should feel like a professional elite cybersecurity project showcase from a futuristic AI/security engineer portfolio, combining cinematic visuals with strong technical credibility.
+```
