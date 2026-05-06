@@ -64,17 +64,36 @@ export function ProjectCard({
         {/* Card Background Glow */}
         <motion.div
           animate={{
-            opacity: isHovered ? 0.5 : 0.2,
-            scale: isHovered ? 1.1 : 1,
+            opacity: isHovered ? 0.6 : 0.1,
+            scale: isHovered ? 1.05 : 1,
           }}
-          className="absolute inset-0 bg-gradient-to-br from-primary via-secondary to-accent rounded-lg blur-xl"
+          className="absolute inset-0 bg-gradient-to-br from-primary via-secondary to-accent rounded-xl blur-xl transition-all duration-500"
         />
 
         {/* Actual Card */}
-        <div className="relative h-full border-2 border-primary/40 group-hover:border-primary/80 transition-all duration-300 p-6 bg-background/80 backdrop-blur-sm rounded-lg overflow-hidden">
+        <motion.div 
+          animate={{
+            y: isHovered ? -10 : 0,
+            scale: isHovered ? 1.02 : 1,
+            boxShadow: isHovered 
+              ? `0 0 25px rgba(0,255,255,0.4), inset 0 0 15px rgba(255,0,255,0.2)` 
+              : `0 0 0px rgba(0,0,0,0), inset 0 0 0px rgba(0,0,0,0)`,
+            borderColor: isHovered ? "rgba(0, 255, 255, 0.8)" : "rgba(255, 255, 255, 0.05)",
+          }}
+          transition={{ duration: 0.3 }}
+          className="relative h-full border p-8 bg-[#0a0a12]/90 backdrop-blur-xl rounded-xl overflow-hidden"
+        >
+          {/* Optional Corner Neon Accents */}
+          {isHovered && (
+            <>
+              <div className="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-primary/80 drop-shadow-[0_0_8px_rgba(255,0,255,0.8)]" />
+              <div className="absolute bottom-0 right-0 w-8 h-8 border-b-2 border-r-2 border-secondary/80 drop-shadow-[0_0_8px_rgba(0,255,255,0.8)]" />
+            </>
+          )}
+
           {/* Content */}
           <div className="relative z-20">
-            <h3 className="text-xl md:text-2xl font-serif font-bold mb-2 group-hover:text-primary transition-colors">
+            <h3 className="text-xl md:text-2xl font-serif font-bold mb-2 group-hover:text-primary transition-colors drop-shadow-md">
               {title}
             </h3>
             <p className="text-sm font-mono text-muted-foreground mb-4">
@@ -82,10 +101,10 @@ export function ProjectCard({
             </p>
 
             <div className="flex gap-2 flex-wrap mb-6">
-              <span className="inline-block px-2 py-1 border border-secondary/50 text-xs uppercase font-mono text-secondary">
+              <span className="inline-block px-2 py-1 border border-secondary/50 text-xs uppercase font-mono text-secondary drop-shadow-[0_0_5px_rgba(0,255,255,0.3)]">
                 {category}
               </span>
-              <span className="inline-block px-2 py-1 bg-accent/20 border border-accent text-xs uppercase font-mono text-accent">
+              <span className="inline-block px-2 py-1 bg-accent/20 border border-accent text-xs uppercase font-mono text-accent drop-shadow-[0_0_5px_rgba(255,0,0,0.3)]">
                 {status}
               </span>
             </div>
@@ -109,17 +128,7 @@ export function ProjectCard({
               <Github className="w-5 h-5" />
             </motion.button>
           </div>
-
-          {/* Shimmer Effect */}
-          <motion.div
-            animate={{
-              opacity: isHovered ? 1 : 0,
-              x: isHovered ? (mousePosition.x * 100 - 50) : 0,
-            }}
-            className="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent opacity-0 -skew-x-12"
-            style={{ pointerEvents: "none" }}
-          />
-        </div>
+        </motion.div>
       </motion.div>
     </motion.div>
   );

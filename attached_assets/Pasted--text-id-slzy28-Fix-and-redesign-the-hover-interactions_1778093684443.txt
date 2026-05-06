@@ -1,0 +1,82 @@
+```text id="slzy28"
+Fix and redesign the hover interactions for the "Deployed Systems" project cards to match the premium neon cyberpunk aesthetic used in the improved Cybersecurity and Languages & Tools sections.
+
+Current Problem:
+When hovering over project cards like:
+- Password Checker
+- Port Scanner
+
+a large white/grey shine overlay appears across the card which destroys readability and breaks the dark futuristic aesthetic.
+
+This hover effect must be completely removed.
+
+1. Remove Bad Hover Overlay
+Remove:
+- white shine sweep
+- grey gradient overlay
+- bright center reflection
+- opacity wash
+- metallic glare effect
+
+The card background should remain dark during hover.
+
+2. Replace with Premium Neon Border Hover
+Create a premium futuristic hover system using animated neon edge lighting only.
+
+Hover Requirements:
+- glowing animated border
+- cyberpunk neon edges
+- cyan/purple/green glow accents
+- soft bloom around card outline
+- subtle light pulse
+- edge-tracing light animation
+- maintain full text readability
+
+3. Card Hover Animation
+On hover:
+- card slightly lifts upward
+- subtle scale increase
+- smooth transition
+- soft outer glow
+- neon edges intensify gradually
+- optional holographic corner glow accents
+
+Animation should feel:
+- cinematic
+- smooth
+- premium
+- high-tech
+
+NOT flashy or distracting.
+
+4. Text Visibility
+Ensure:
+- all text remains fully readable
+- no white overlay reduces contrast
+- maintain dark background
+- preserve neon typography colors
+
+5. Design Style
+Visual inspiration:
+- futuristic cybersecurity dashboards
+- sci-fi command interfaces
+- holographic HUD systems
+- premium gaming UI
+- advanced AI control panels
+
+6. Optional Advanced Effects
+If performance allows:
+- animated border light sweep only along edges
+- soft particle glow near borders
+- neon corner accents
+- subtle reactive lighting based on mouse position
+
+7. Technical Requirements
+- smooth GPU-friendly animations
+- no lag
+- mobile responsive
+- preserve current layout structure
+- maintain dark-space aesthetic throughout
+
+The final hover interaction should feel like an elite futuristic security system interface instead of a bright white reflective card.
+```
