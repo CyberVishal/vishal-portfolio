@@ -181,19 +181,20 @@ export function CyberpunkEarth() {
       {/* Tilt the orbit towards the camera so it extends lower and is fully visible */}
       <group rotation={[0.4, 0, 0.1]}>
         {/* Glowing Orbital Trajectory Line */}
-        <mesh rotation={[Math.PI / 2, 0, 0]}>
+        <mesh rotation={[Math.PI / 2, 0, 0]} renderOrder={998}>
           <ringGeometry args={[orbitRadius - 0.01, orbitRadius + 0.01, 128]} />
           <meshBasicMaterial 
             color="#4ca6ff" 
             transparent 
-            opacity={0.3} 
+            opacity={0.4} 
             side={THREE.DoubleSide} 
             blending={THREE.AdditiveBlending}
+            depthTest={false}
           />
         </mesh>
         
         {/* Orbit Particles */}
-        <points rotation={[Math.PI / 2, 0, 0]} ref={trajectoryParticlesRef}>
+        <points rotation={[Math.PI / 2, 0, 0]} ref={trajectoryParticlesRef} renderOrder={999}>
           <bufferGeometry>
             <bufferAttribute
               attach="attributes-position"
@@ -208,6 +209,7 @@ export function CyberpunkEarth() {
             transparent 
             opacity={0.8} 
             blending={THREE.AdditiveBlending} 
+            depthTest={false}
             depthWrite={false} 
           />
         </points>
@@ -215,7 +217,7 @@ export function CyberpunkEarth() {
         {/* Moon Orbit Group */}
         <group ref={moonOrbitRef}>
           {/* Moon Mesh positioned at the cinematic distance */}
-          <mesh ref={moonMeshRef} position={[orbitRadius, 0, 0]}>
+          <mesh ref={moonMeshRef} position={[orbitRadius, 0, 0]} renderOrder={1000}>
             <sphereGeometry args={[0.25, 64, 64]} />
             <meshPhongMaterial
               map={moonMap}
@@ -225,13 +227,14 @@ export function CyberpunkEarth() {
               specular={new THREE.Color("#ffffff")}
               emissive={new THREE.Color("#001133")}
               emissiveIntensity={0.2}
+              depthTest={false}
             />
           </mesh>
           
           {/* Stronger glowing atmosphere/reflection around the moon */}
-          <mesh position={[orbitRadius, 0, 0]}>
+          <mesh position={[orbitRadius, 0, 0]} renderOrder={997}>
              <sphereGeometry args={[0.28, 32, 32]} />
-             <meshBasicMaterial color="#aaddff" transparent opacity={0.25} blending={THREE.AdditiveBlending} depthWrite={false} />
+             <meshBasicMaterial color="#aaddff" transparent opacity={0.25} blending={THREE.AdditiveBlending} depthTest={false} depthWrite={false} />
           </mesh>
         </group>
       </group>
