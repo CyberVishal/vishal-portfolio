@@ -4,19 +4,22 @@ import { useTexture } from "@react-three/drei";
 import * as THREE from "three";
 
 export function CyberpunkEarth() {
-  const earthGroupRef = useRef<THREE.Group>(null);
+  const mainGroupRef = useRef<THREE.Group>(null);
+  const earthRotationRef = useRef<THREE.Group>(null);
+  const moonOrbitRef = useRef<THREE.Group>(null);
+  const moonMeshRef = useRef<THREE.Mesh>(null);
   const cloudsRef = useRef<THREE.Mesh>(null);
   
-  // Use high-quality realistic earth textures
-  const [colorMap, bumpMap, specularMap, cloudsMap, emissiveMap] = useTexture([
+  // Use high-quality realistic earth and moon textures
+  const [colorMap, bumpMap, specularMap, cloudsMap, emissiveMap, moonMap] = useTexture([
     "https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg",
     "https://unpkg.com/three-globe/example/img/earth-topology.png",
     "https://unpkg.com/three-globe/example/img/earth-water.png",
     "https://raw.githubusercontent.com/mrdoob/three.js/master/examples/textures/planets/earth_clouds_1024.png",
-    "https://unpkg.com/three-globe/example/img/earth-night.jpg"
+    "https://unpkg.com/three-globe/example/img/earth-night.jpg",
+    "https://raw.githubusercontent.com/mrdoob/three.js/master/examples/textures/planets/moon_1024.jpg"
   ]);
 
-  const targetRotation = useRef({ x: 0, y: 0 });
   const currentScroll = useRef(0);
   const targetZ = useRef(0); // Z position for zoom
   const targetY = useRef(0); // Y position 
@@ -34,7 +37,7 @@ export function CyberpunkEarth() {
   }, []);
 
   useFrame((state, delta) => {
-    if (!earthGroupRef.current) return;
+    if (!mainGroupRef.current) return;
 
     // Smooth scroll calculations for cinematic zoom
     const scrollY = window.scrollY;
@@ -45,105 +48,132 @@ export function CyberpunkEarth() {
     targetZ.current = scrollProgress * 4.5; // Moves 4.5 units closer
     targetY.current = scrollProgress * 0.8;
 
-    // Base continuous rotation
-    const rotSpeed = 0.03;
-    targetRotation.current.y += rotSpeed * delta;
+    // Independent rotations
+    if (earthRotationRef.current) {
+      earthRotationRef.current.rotation.y += 0.03 * delta;
+    }
+    
+    if (cloudsRef.current) {
+      cloudsRef.current.rotation.y += 0.04 * delta;
+    }
+
+    if (moonOrbitRef.current) {
+      moonOrbitRef.current.rotation.y += 0.015 * delta; // Orbit speed
+    }
+    
+    if (moonMeshRef.current) {
+      moonMeshRef.current.rotation.y += 0.015 * delta; // Moon self-rotation (tidally locked)
+    }
 
     // Smooth Mouse parallax (adds inertia and weight)
     const mouseX = (state.pointer.x * Math.PI) / 8;
     const mouseY = (state.pointer.y * Math.PI) / 8;
 
     // Easing interpolations for super smooth, Apple-like movement
-    earthGroupRef.current.rotation.y = THREE.MathUtils.lerp(
-      earthGroupRef.current.rotation.y,
-      targetRotation.current.y + mouseX * 0.15,
+    mainGroupRef.current.rotation.y = THREE.MathUtils.lerp(
+      mainGroupRef.current.rotation.y,
+      mouseX * 0.15,
       0.03 // Low lerp for high inertia
     );
-    earthGroupRef.current.rotation.x = THREE.MathUtils.lerp(
-      earthGroupRef.current.rotation.x,
+    mainGroupRef.current.rotation.x = THREE.MathUtils.lerp(
+      mainGroupRef.current.rotation.x,
       0.2 - mouseY * 0.15, // Base tilt + mouse
       0.03
     );
 
     // Smoothly interpolate position (zoom & base position)
-    earthGroupRef.current.position.x = THREE.MathUtils.lerp(
-      earthGroupRef.current.position.x, 
+    mainGroupRef.current.position.x = THREE.MathUtils.lerp(
+      mainGroupRef.current.position.x, 
       basePosition.x + mouseX * 0.3, 
       0.04
     );
-    earthGroupRef.current.position.y = THREE.MathUtils.lerp(
-      earthGroupRef.current.position.y, 
+    mainGroupRef.current.position.y = THREE.MathUtils.lerp(
+      mainGroupRef.current.position.y, 
       basePosition.y + targetY.current + mouseY * 0.3, 
       0.04
     );
-    earthGroupRef.current.position.z = THREE.MathUtils.lerp(
-      earthGroupRef.current.position.z, 
+    mainGroupRef.current.position.z = THREE.MathUtils.lerp(
+      mainGroupRef.current.position.z, 
       basePosition.z + targetZ.current, 
       0.04
     );
-
-    // Animate clouds independently
-    if (cloudsRef.current) {
-      cloudsRef.current.rotation.y += 0.04 * delta;
-    }
   });
 
   return (
-    <group ref={earthGroupRef} scale={[baseScale, baseScale, baseScale]}>
-      {/* Atmosphere / Outer Glow */}
-      <mesh>
-        <sphereGeometry args={[1.05, 64, 64]} />
-        <meshPhongMaterial 
-          color="#4ca6ff" 
-          transparent 
-          opacity={0.12} 
-          blending={THREE.AdditiveBlending} 
-          side={THREE.BackSide} 
-          depthWrite={false} 
-        />
-      </mesh>
-      
-      {/* Inner Rim Light */}
-      <mesh>
-        <sphereGeometry args={[1.02, 64, 64]} />
-        <meshPhongMaterial 
-          color="#00ffff" 
-          transparent 
-          opacity={0.15} 
-          blending={THREE.AdditiveBlending} 
-          side={THREE.BackSide} 
-          depthWrite={false} 
-        />
-      </mesh>
+    <group ref={mainGroupRef} scale={[baseScale, baseScale, baseScale]}>
+      {/* Earth Group */}
+      <group ref={earthRotationRef}>
+        {/* Atmosphere / Outer Glow */}
+        <mesh>
+          <sphereGeometry args={[1.05, 64, 64]} />
+          <meshPhongMaterial 
+            color="#4ca6ff" 
+            transparent 
+            opacity={0.12} 
+            blending={THREE.AdditiveBlending} 
+            side={THREE.BackSide} 
+            depthWrite={false} 
+          />
+        </mesh>
+        
+        {/* Inner Rim Light */}
+        <mesh>
+          <sphereGeometry args={[1.02, 64, 64]} />
+          <meshPhongMaterial 
+            color="#00ffff" 
+            transparent 
+            opacity={0.15} 
+            blending={THREE.AdditiveBlending} 
+            side={THREE.BackSide} 
+            depthWrite={false} 
+          />
+        </mesh>
 
-      {/* Main Earth Sphere */}
-      <mesh>
-        <sphereGeometry args={[1, 64, 64]} />
-        <meshPhongMaterial
-          map={colorMap}
-          bumpMap={bumpMap}
-          bumpScale={0.015}
-          specularMap={specularMap}
-          specular={new THREE.Color("grey")}
-          shininess={35}
-          emissiveMap={emissiveMap}
-          emissive={new THREE.Color("#ffddaa")} // Warm city lights
-          emissiveIntensity={0.6}
-        />
-      </mesh>
+        {/* Main Earth Sphere */}
+        <mesh>
+          <sphereGeometry args={[1, 64, 64]} />
+          <meshPhongMaterial
+            map={colorMap}
+            bumpMap={bumpMap}
+            bumpScale={0.015}
+            specularMap={specularMap}
+            specular={new THREE.Color("grey")}
+            shininess={35}
+            emissiveMap={emissiveMap}
+            emissive={new THREE.Color("#ffddaa")} // Warm city lights
+            emissiveIntensity={0.6}
+          />
+        </mesh>
 
-      {/* Cloud Layer */}
-      <mesh ref={cloudsRef}>
-        <sphereGeometry args={[1.015, 64, 64]} />
-        <meshPhongMaterial
-          map={cloudsMap}
-          transparent
-          opacity={0.4}
-          blending={THREE.AdditiveBlending}
-          side={THREE.DoubleSide}
-          depthWrite={false}
-        />
-      </mesh>
+        {/* Cloud Layer */}
+        <mesh ref={cloudsRef}>
+          <sphereGeometry args={[1.015, 64, 64]} />
+          <meshPhongMaterial
+            map={cloudsMap}
+            transparent
+            opacity={0.4}
+            blending={THREE.AdditiveBlending}
+            side={THREE.DoubleSide}
+            depthWrite={false}
+          />
+        </mesh>
+      </group>
+
+      {/* Moon Orbit Group */}
+      {/* Tilt the orbit slightly for realism */}
+      <group rotation={[0.1, 0, 0.1]} ref={moonOrbitRef}>
+        {/* Moon Mesh positioned at a distance */}
+        <mesh ref={moonMeshRef} position={[2.5, 0, 0]}>
+          <sphereGeometry args={[0.27, 64, 64]} />
+          <meshPhongMaterial
+            map={moonMap}
+            bumpMap={moonMap} // Using color map as bump map for craters
+            bumpScale={0.005}
+            shininess={5}
+            specular={new THREE.Color("#333333")}
+          />
+        </mesh>
+      </group>
     </group>
   );
 }
