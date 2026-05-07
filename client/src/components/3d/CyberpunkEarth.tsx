@@ -9,6 +9,7 @@ export function CyberpunkEarth() {
   const moonOrbitRef = useRef<THREE.Group>(null);
   const moonMeshRef = useRef<THREE.Mesh>(null);
   const cloudsRef = useRef<THREE.Mesh>(null);
+  const trajectoryParticlesRef = useRef<THREE.Points>(null);
   
   // Use high-quality realistic earth and moon textures
   const [colorMap, bumpMap, specularMap, cloudsMap, emissiveMap, moonMap] = useTexture([
@@ -20,84 +21,100 @@ export function CyberpunkEarth() {
     "https://raw.githubusercontent.com/mrdoob/three.js/master/examples/textures/planets/moon_1024.jpg"
   ]);
 
-  const currentScroll = useRef(0);
-  const targetZ = useRef(0); // Z position for zoom
-  const targetY = useRef(0); // Y position 
+  const smoothedScroll = useRef(0);
   const { viewport } = useThree();
   
   const isMobile = viewport.width < 4;
-  // Make Earth significantly bigger
-  const baseScale = isMobile ? 2.5 : 4.2; 
-  // Position lower so it supports the hero text and looks massive
-  const basePosition = isMobile ? new THREE.Vector3(0, -2.0, -2) : new THREE.Vector3(0, -1.8, -3);
+  // Adjusted for cinematic fit without clipping
+  const baseScale = isMobile ? 1.8 : 3.0; 
+  // Center it more so it doesn't get cut off at bottom
+  const basePosition = isMobile ? new THREE.Vector3(0, -1.0, -2) : new THREE.Vector3(0, -1.0, -3);
 
   useEffect(() => {
     // Initial scroll setup
-    currentScroll.current = window.scrollY;
+    smoothedScroll.current = window.scrollY;
   }, []);
 
   useFrame((state, delta) => {
     if (!mainGroupRef.current) return;
 
-    // Smooth scroll calculations for cinematic zoom
-    const scrollY = window.scrollY;
-    const maxScroll = window.innerHeight;
-    const scrollProgress = Math.min(scrollY / maxScroll, 1);
+    // Smooth scroll interpolation to remove jank/judder
+    smoothedScroll.current = THREE.MathUtils.lerp(smoothedScroll.current, window.scrollY, 0.1);
     
-    // Zoom in and move up as user scrolls down
-    targetZ.current = scrollProgress * 6.5; // Massive cinematic zoom
-    targetY.current = scrollProgress * 1.2;
+    const maxScroll = window.innerHeight * 1.5; // Allow transition into next section
+    const scrollProgress = smoothedScroll.current / maxScroll;
+    
+    // Zoom in slightly and push down slightly as user scrolls down
+    // This keeps it in frame but pushes it to background
+    const targetZ = scrollProgress * 1.5; 
+    const targetY = scrollProgress * 1.5;
 
     // Independent rotations (faster and smoother)
     if (earthRotationRef.current) {
-      earthRotationRef.current.rotation.y += 0.06 * delta;
+      earthRotationRef.current.rotation.y += 0.05 * delta;
     }
     
     if (cloudsRef.current) {
-      cloudsRef.current.rotation.y += 0.075 * delta;
+      cloudsRef.current.rotation.y += 0.065 * delta;
     }
 
     if (moonOrbitRef.current) {
-      moonOrbitRef.current.rotation.y += 0.04 * delta; // Faster orbit
+      moonOrbitRef.current.rotation.y += 0.15 * delta; // Much Faster orbit for dynamic feel
     }
     
     if (moonMeshRef.current) {
-      moonMeshRef.current.rotation.y += 0.04 * delta; // Moon self-rotation (tidally locked)
+      moonMeshRef.current.rotation.y += 0.15 * delta; // Moon self-rotation (tidally locked)
     }
 
-    // Smooth Mouse parallax (adds inertia and weight)
-    const mouseX = (state.pointer.x * Math.PI) / 8;
-    const mouseY = (state.pointer.y * Math.PI) / 8;
+    if (trajectoryParticlesRef.current) {
+      trajectoryParticlesRef.current.rotation.z -= 0.1 * delta; // Particles flowing around orbit
+    }
 
-    // Easing interpolations for super smooth, Apple-like movement
+    // Smooth Mouse parallax (highly responsive, low inertia)
+    const mouseX = (state.pointer.x * Math.PI) / 10;
+    const mouseY = (state.pointer.y * Math.PI) / 10;
+
+    // Easing interpolations for super smooth, responsive movement
     mainGroupRef.current.rotation.y = THREE.MathUtils.lerp(
       mainGroupRef.current.rotation.y,
-      mouseX * 0.15,
-      0.03 // Low lerp for high inertia
+      mouseX * 0.1,
+      0.08 
     );
     mainGroupRef.current.rotation.x = THREE.MathUtils.lerp(
       mainGroupRef.current.rotation.x,
-      0.2 - mouseY * 0.15, // Base tilt + mouse
-      0.03
+      0.15 - mouseY * 0.1, // Base tilt + mouse
+      0.08
     );
 
     // Smoothly interpolate position (zoom & base position)
     mainGroupRef.current.position.x = THREE.MathUtils.lerp(
       mainGroupRef.current.position.x, 
-      basePosition.x + mouseX * 0.3, 
-      0.04
+      basePosition.x + mouseX * 0.2, 
+      0.08
     );
     mainGroupRef.current.position.y = THREE.MathUtils.lerp(
       mainGroupRef.current.position.y, 
-      basePosition.y + targetY.current + mouseY * 0.3, 
-      0.04
+      basePosition.y + targetY + mouseY * 0.2, 
+      0.08
     );
     mainGroupRef.current.position.z = THREE.MathUtils.lerp(
       mainGroupRef.current.position.z, 
-      basePosition.z + targetZ.current, 
-      0.04
+      basePosition.z + targetZ, 
+      0.08
     );
   });
+
+  // Generate orbit particles
+  const particleCount = 150;
+  const particlePositions = new Float32Array(particleCount * 3);
+  for (let i = 0; i < particleCount; i++) {
+    const angle = (i / particleCount) * Math.PI * 2;
+    // slightly randomize radius around the orbit
+    const radius = 3.3 + (Math.random() - 0.5) * 0.05;
+    particlePositions[i * 3] = Math.cos(angle) * radius;
+    particlePositions[i * 3 + 1] = Math.sin(angle) * radius;
+    particlePositions[i * 3 + 2] = (Math.random() - 0.5) * 0.05;
+  }
 
   return (
     <group ref={mainGroupRef} scale={[baseScale, baseScale, baseScale]}>
@@ -109,7 +126,7 @@ export function CyberpunkEarth() {
           <meshPhongMaterial 
             color="#4ca6ff" 
             transparent 
-            opacity={0.2} 
+            opacity={0.15} 
             blending={THREE.AdditiveBlending} 
             side={THREE.BackSide} 
             depthWrite={false} 
@@ -141,7 +158,7 @@ export function CyberpunkEarth() {
             shininess={35}
             emissiveMap={emissiveMap}
             emissive={new THREE.Color("#ffddaa")} // Warm city lights
-            emissiveIntensity={0.6}
+            emissiveIntensity={0.8}
           />
         </mesh>
 
@@ -164,15 +181,35 @@ export function CyberpunkEarth() {
       <group rotation={[0.15, 0, 0.15]}>
         {/* Glowing Orbital Trajectory Line */}
         <mesh rotation={[Math.PI / 2, 0, 0]}>
-          <ringGeometry args={[3.28, 3.32, 128]} />
+          <ringGeometry args={[3.29, 3.31, 128]} />
           <meshBasicMaterial 
             color="#4ca6ff" 
             transparent 
-            opacity={0.15} 
+            opacity={0.2} 
             side={THREE.DoubleSide} 
             blending={THREE.AdditiveBlending}
           />
         </mesh>
+        
+        {/* Orbit Particles */}
+        <points rotation={[Math.PI / 2, 0, 0]} ref={trajectoryParticlesRef}>
+          <bufferGeometry>
+            <bufferAttribute
+              attach="attributes-position"
+              count={particlePositions.length / 3}
+              array={particlePositions}
+              itemSize={3}
+            />
+          </bufferGeometry>
+          <pointsMaterial 
+            size={0.02} 
+            color="#00ffff" 
+            transparent 
+            opacity={0.6} 
+            blending={THREE.AdditiveBlending} 
+            depthWrite={false} 
+          />
+        </points>
 
         {/* Moon Orbit Group */}
         <group ref={moonOrbitRef}>
@@ -182,16 +219,16 @@ export function CyberpunkEarth() {
             <meshPhongMaterial
               map={moonMap}
               bumpMap={moonMap} // Using color map as bump map for craters
-              bumpScale={0.02}
-              shininess={15}
-              specular={new THREE.Color("#aaaaaa")}
+              bumpScale={0.03}
+              shininess={20}
+              specular={new THREE.Color("#cccccc")}
             />
           </mesh>
           
           {/* Tiny glowing atmosphere/reflection around the moon */}
           <mesh position={[3.3, 0, 0]}>
              <sphereGeometry args={[0.38, 32, 32]} />
-             <meshBasicMaterial color="#ffffff" transparent opacity={0.08} blending={THREE.AdditiveBlending} depthWrite={false} />
+             <meshBasicMaterial color="#ffffff" transparent opacity={0.15} blending={THREE.AdditiveBlending} depthWrite={false} />
           </mesh>
         </group>
       </group>

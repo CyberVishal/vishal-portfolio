@@ -22,9 +22,9 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className="relative h-screen w-full overflow-hidden flex items-center justify-center grid-bg pt-20">
+    <section className="relative h-screen w-full flex items-center justify-center grid-bg pt-20">
       {/* 3D Background */}
-      <div className="absolute inset-0 z-0">
+      <div className="absolute inset-0 z-0 overflow-visible">
         <Suspense fallback={<div className="w-full h-full bg-gradient-to-b from-primary/20 via-background to-background" />}>
           <Canvas camera={{ position: [0, 0, 4.5] }}>
             <ambientLight intensity={0.08} />

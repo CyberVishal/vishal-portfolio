@@ -1,0 +1,82 @@
+```txt id="earthfixscrollprompt99"
+Fix and optimize the entire 3D Earth section for smooth cinematic scrolling and proper responsive positioning.
+
+MAIN FIXES REQUIRED:
+
+1. EARTH SIZE & POSITION
+- Reduce Earth size slightly so it fits naturally in the hero section.
+- Earth should remain fully visible while scrolling.
+- Prevent Earth from getting cut in half during scroll transitions.
+- While scrolling down, smoothly reposition the camera so the full Earth stays visible.
+- Earth should feel centered and cinematic across all sections.
+
+2. SCROLL TRANSITIONS FIX
+- Current scrolling feels delayed and laggy.
+- Optimize all scroll animations for instant smooth response.
+- Reduce heavy calculations during scroll.
+- Remove scroll jank and input delay.
+- Scrolling should feel fluid and lightweight like Apple product pages.
+- Camera movement should react immediately but smoothly.
+
+3. CAMERA MOVEMENT
+- Add proper scroll-based camera interpolation.
+- While scrolling:
+  - camera should smoothly transition downward
+  - Earth should remain framed properly
+  - no abrupt zooms or clipping
+- Keep cinematic easing but improve responsiveness.
+- Reduce excessive inertia causing delayed movement.
+
+4. MOON IMPROVEMENTS
+- Increase Moon orbit speed significantly.
+- Moon movement should feel dynamic and alive.
+- Keep orbit smooth and realistic.
+- Moon should remain bright and detailed.
+- Add slightly stronger glow/reflection so Moon is clearly visible.
+
+5. ORBIT TRAJECTORY
+- Keep visible glowing orbital trajectory around Earth.
+- Make trajectory smoother and cleaner.
+- Add moving light particles traveling along the orbit line.
+
+6. SECTION TRANSITION FIX
+- While entering second section:
+  - Earth should transition smoothly into background.
+  - Entire Earth should remain visible instead of half-cut.
+  - Maintain visual continuity between sections.
+- Avoid clipping caused by camera or container overflow.
+
+7. PERFORMANCE OPTIMIZATION
+- Optimize rendering for smoother FPS.
+- Reduce texture/render overhead during scrolling.
+- Use throttled or lerped scroll updates.
+- Avoid expensive re-renders on every scroll event.
+- Ensure smooth performance on laptops and browsers.
+
+8. RESPONSIVENESS
+- Make Earth positioning adaptive for all screen sizes.
+- Ensure no clipping on smaller screens.
+- Camera framing should dynamically adjust.
+
+TECHNICAL IMPLEMENTATION:
+- Use React Three Fiber + Drei.
+- Use useFrame with lerp/interpolation for smooth movement.
+- Optimize camera updates using delta timing.
+- Use GSAP/Framer Motion for performant scroll animations.
+- Prevent unnecessary React state updates during scrolling.
+
+VISUAL GOAL:
+The experience should feel:
+- ultra smooth
+- cinematic
+- responsive
+- premium
+- futuristic
+- NASA/Apple/SpaceX quality
+
+IMPORTANT:
+- No half-visible Earth during scroll.
+- No laggy scroll behavior.
+- Moon orbit must feel faster and more alive.
+- Entire experience should remain smooth and immersive.
+```
