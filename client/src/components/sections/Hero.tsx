@@ -22,7 +22,7 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className="relative h-screen w-full flex items-center justify-center grid-bg pt-20">
+    <section className="relative min-h-[120vh] md:min-h-[130vh] w-full flex items-center justify-center grid-bg pt-20 pb-40">
       {/* 3D Background */}
       <div className="absolute inset-0 z-0 overflow-visible">
         <Suspense fallback={<div className="w-full h-full bg-gradient-to-b from-primary/20 via-background to-background" />}>
