@@ -106,7 +106,8 @@ export function CyberpunkEarth() {
 
   // Generate orbit particles
   const particleCount = 150;
-  const orbitRadius = isMobile ? 1.7 : 2.4;
+  // Reduced orbit radius to keep the entire trajectory inside the hero section bounds
+  const orbitRadius = isMobile ? 1.2 : 1.5;
   const particlePositions = new Float32Array(particleCount * 3);
   for (let i = 0; i < particleCount; i++) {
     const angle = (i / particleCount) * Math.PI * 2;
