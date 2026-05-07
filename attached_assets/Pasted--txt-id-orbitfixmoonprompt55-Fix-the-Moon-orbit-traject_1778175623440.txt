@@ -1,0 +1,81 @@
+```txt id="orbitfixmoonprompt55"
+Fix the Moon orbit trajectory positioning and improve the Moon visibility/animation.
+
+MAIN PROBLEM:
+The orbital trajectory line is going outside the visible layout and getting cut off.
+Currently only half of the orbit is visible.
+
+REQUIRED FIXES:
+
+1. ORBIT TRAJECTORY POSITION
+- Reposition the Moon orbit trajectory lower on the page.
+- The full orbit circle/ellipse should remain completely visible inside the layout.
+- Orbit path should extend downward near the GitHub/LinkedIn/email icons section.
+- The orbit should visually wrap around the lower hero section area.
+- Keep the entire trajectory inside the screen boundaries.
+- Prevent orbit line from moving outside the viewport/container.
+
+2. FULL ORBIT VISIBILITY
+- Show the complete orbital path instead of only partial/half orbit.
+- Orbit should feel like a full cinematic ellipse around Earth.
+- Make sure no clipping happens on left/right/top/bottom edges.
+- Dynamically scale orbit radius based on screen size.
+
+3. MOON IMPROVEMENTS
+- Make Moon brighter and more realistic.
+- Increase Moon glow slightly.
+- Improve crater detail and lighting.
+- Add stronger sunlight reflection so Moon stands out clearly.
+- Moon should look premium and cinematic, not dull.
+
+4. MOON MOVEMENT
+- Moon should move smoothly along the full orbit path.
+- Increase orbit speed slightly for more dynamic motion.
+- Animation should remain fluid and realistic.
+- Moon should continuously travel around the visible orbit circle.
+
+5. ORBIT DESIGN
+- Orbit trajectory line should:
+  - softly glow
+  - look futuristic
+  - stay elegant and thin
+- Add small moving light particles traveling on the orbit path.
+- Orbit should look like premium sci-fi UI motion graphics.
+
+6. EARTH POSITIONING
+- Keep Earth centered properly.
+- Orbit should revolve naturally around Earth center.
+- Ensure Earth and Moon both remain visible during animation.
+
+7. RESPONSIVE FIX
+- On all screen sizes:
+  - full orbit should remain visible
+  - no part of trajectory should get cut
+  - orbit should adapt dynamically
+
+8. CONTAINER & OVERFLOW FIX
+- Remove clipping caused by parent containers.
+- Prevent overflow:hidden from cutting the orbit.
+- Ensure Canvas/container height is large enough for full orbit visibility.
+
+TECHNICAL IMPLEMENTATION:
+- Use elliptical orbit math.
+- Use group hierarchy:
+  - Earth center
+  - Moon orbit group
+- Dynamically calculate orbit radius based on viewport size.
+- Keep orbit inside hero section bounds.
+
+VISUAL GOAL:
+The final scene should feel like:
+- futuristic NASA dashboard
+- premium Apple/WebGL animation
+- cinematic sci-fi portfolio
+- smooth glowing orbital system
+
+IMPORTANT:
+- Full orbit must be visible.
+- Orbit should reach near the social icons area.
+- Moon must stay on the visible orbit path at all times.
+- No clipping or cut trajectory lines.
+```
