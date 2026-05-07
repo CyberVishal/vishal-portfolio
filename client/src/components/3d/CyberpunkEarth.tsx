@@ -1,28 +1,32 @@
 import { useRef, useEffect } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
-import { Stars, useTexture } from "@react-three/drei";
+import { useTexture } from "@react-three/drei";
 import * as THREE from "three";
 
 export function CyberpunkEarth() {
   const earthGroupRef = useRef<THREE.Group>(null);
   const cloudsRef = useRef<THREE.Mesh>(null);
   
-  // Use high-quality dark earth textures for a cyberpunk look
-  const [colorMap, bumpMap, specularMap, cloudsMap] = useTexture([
-    "https://unpkg.com/three-globe/example/img/earth-dark.jpg",
+  // Use high-quality realistic earth textures
+  const [colorMap, bumpMap, specularMap, cloudsMap, emissiveMap] = useTexture([
+    "https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg",
     "https://unpkg.com/three-globe/example/img/earth-topology.png",
     "https://unpkg.com/three-globe/example/img/earth-water.png",
-    "https://raw.githubusercontent.com/mrdoob/three.js/master/examples/textures/planets/earth_clouds_1024.png"
+    "https://raw.githubusercontent.com/mrdoob/three.js/master/examples/textures/planets/earth_clouds_1024.png",
+    "https://unpkg.com/three-globe/example/img/earth-night.jpg"
   ]);
 
   const targetRotation = useRef({ x: 0, y: 0 });
-  const targetPosition = useRef({ z: 0 });
   const currentScroll = useRef(0);
+  const targetZ = useRef(0); // Z position for zoom
+  const targetY = useRef(0); // Y position 
   const { viewport } = useThree();
   
   const isMobile = viewport.width < 4;
-  // Center Earth for centered text layout
-  const basePosition = isMobile ? new THREE.Vector3(0, -1, 0) : new THREE.Vector3(0, 0, 0);
+  // Make Earth significantly bigger
+  const baseScale = isMobile ? 1.8 : 3.0; 
+  // Position lower so it supports the hero text and looks massive
+  const basePosition = isMobile ? new THREE.Vector3(0, -1.5, -3) : new THREE.Vector3(0, -1.2, -4);
 
   useEffect(() => {
     // Initial scroll setup
@@ -32,98 +36,109 @@ export function CyberpunkEarth() {
   useFrame((state, delta) => {
     if (!earthGroupRef.current) return;
 
-    // Scroll calculations
+    // Smooth scroll calculations for cinematic zoom
     const scrollY = window.scrollY;
-    const scrollDelta = scrollY - currentScroll.current;
-    currentScroll.current = scrollY;
+    const maxScroll = window.innerHeight;
+    const scrollProgress = Math.min(scrollY / maxScroll, 1);
     
-    const isScrollingDown = scrollDelta > 0;
-    const isScrollingUp = scrollDelta < 0;
+    // Zoom in and move up as user scrolls down
+    targetZ.current = scrollProgress * 4.5; // Moves 4.5 units closer
+    targetY.current = scrollProgress * 0.8;
 
-    // Base rotation
-    let rotSpeed = 0.05;
-    
-    if (isScrollingDown) {
-      rotSpeed = 0.02; // Slower cinematic
-      targetPosition.current.z = 1.5; // Zoom IN
-      targetRotation.current.x += 0.01;
-    } else if (isScrollingUp) {
-      rotSpeed = 0.1; // Faster
-      targetPosition.current.z = -0.5; // Zoom OUT
-      targetRotation.current.x -= 0.01;
-    } else {
-      // Slowly return to base zoom if not scrolling
-      targetPosition.current.z = THREE.MathUtils.lerp(targetPosition.current.z, 0, 0.02);
-    }
-
+    // Base continuous rotation
+    const rotSpeed = 0.03;
     targetRotation.current.y += rotSpeed * delta;
 
-    // Mouse parallax
-    const mouseX = (state.pointer.x * Math.PI) / 6;
-    const mouseY = (state.pointer.y * Math.PI) / 6;
+    // Smooth Mouse parallax (adds inertia and weight)
+    const mouseX = (state.pointer.x * Math.PI) / 8;
+    const mouseY = (state.pointer.y * Math.PI) / 8;
 
-    // Smoothly interpolate rotations
+    // Easing interpolations for super smooth, Apple-like movement
     earthGroupRef.current.rotation.y = THREE.MathUtils.lerp(
       earthGroupRef.current.rotation.y,
       targetRotation.current.y + mouseX * 0.15,
-      0.05
+      0.03 // Low lerp for high inertia
     );
     earthGroupRef.current.rotation.x = THREE.MathUtils.lerp(
       earthGroupRef.current.rotation.x,
-      targetRotation.current.x - mouseY * 0.15,
-      0.05
+      0.2 - mouseY * 0.15, // Base tilt + mouse
+      0.03
     );
 
     // Smoothly interpolate position (zoom & base position)
-    earthGroupRef.current.position.x = THREE.MathUtils.lerp(earthGroupRef.current.position.x, basePosition.x + mouseX * 0.5, 0.05);
-    earthGroupRef.current.position.y = THREE.MathUtils.lerp(earthGroupRef.current.position.y, basePosition.y + mouseY * 0.5, 0.05);
-    earthGroupRef.current.position.z = THREE.MathUtils.lerp(earthGroupRef.current.position.z, basePosition.z + targetPosition.current.z, 0.05);
+    earthGroupRef.current.position.x = THREE.MathUtils.lerp(
+      earthGroupRef.current.position.x, 
+      basePosition.x + mouseX * 0.3, 
+      0.04
+    );
+    earthGroupRef.current.position.y = THREE.MathUtils.lerp(
+      earthGroupRef.current.position.y, 
+      basePosition.y + targetY.current + mouseY * 0.3, 
+      0.04
+    );
+    earthGroupRef.current.position.z = THREE.MathUtils.lerp(
+      earthGroupRef.current.position.z, 
+      basePosition.z + targetZ.current, 
+      0.04
+    );
 
     // Animate clouds independently
     if (cloudsRef.current) {
-      cloudsRef.current.rotation.y += 0.03 * delta;
+      cloudsRef.current.rotation.y += 0.04 * delta;
     }
   });
 
   return (
-    <group ref={earthGroupRef}>
-      {/* Background Stars - Removed local stars in favor of global SpaceBackground */}
-      
-      {/* Atmosphere / Outer Glow - Reduced geometry segments */}
+    <group ref={earthGroupRef} scale={[baseScale, baseScale, baseScale]}>
+      {/* Atmosphere / Outer Glow */}
       <mesh>
-        <sphereGeometry args={[1.35, 32, 32]} />
-        <meshPhongMaterial color="#00ffff" transparent opacity={0.1} blending={THREE.AdditiveBlending} side={THREE.BackSide} depthWrite={false} />
+        <sphereGeometry args={[1.05, 64, 64]} />
+        <meshPhongMaterial 
+          color="#4ca6ff" 
+          transparent 
+          opacity={0.12} 
+          blending={THREE.AdditiveBlending} 
+          side={THREE.BackSide} 
+          depthWrite={false} 
+        />
       </mesh>
       
       {/* Inner Rim Light */}
       <mesh>
-        <sphereGeometry args={[1.25, 32, 32]} />
-        <meshPhongMaterial color="#ff00ff" transparent opacity={0.15} blending={THREE.AdditiveBlending} side={THREE.BackSide} depthWrite={false} />
+        <sphereGeometry args={[1.02, 64, 64]} />
+        <meshPhongMaterial 
+          color="#00ffff" 
+          transparent 
+          opacity={0.15} 
+          blending={THREE.AdditiveBlending} 
+          side={THREE.BackSide} 
+          depthWrite={false} 
+        />
       </mesh>
 
       {/* Main Earth Sphere */}
       <mesh>
-        <sphereGeometry args={[1.2, 48, 48]} />
+        <sphereGeometry args={[1, 64, 64]} />
         <meshPhongMaterial
           map={colorMap}
           bumpMap={bumpMap}
-          bumpScale={0.02}
+          bumpScale={0.015}
           specularMap={specularMap}
-          specular={new THREE.Color("#ff00ff")} // Cyberpunk pink specular
-          emissive={new THREE.Color("#00ffff")} // Neon cyan emissive tint
-          emissiveMap={colorMap}
-          emissiveIntensity={0.8}
-          shininess={40}
+          specular={new THREE.Color("grey")}
+          shininess={35}
+          emissiveMap={emissiveMap}
+          emissive={new THREE.Color("#ffddaa")} // Warm city lights
+          emissiveIntensity={0.6}
         />
       </mesh>
 
       {/* Cloud Layer */}
       <mesh ref={cloudsRef}>
-        <sphereGeometry args={[1.22, 32, 32]} />
+        <sphereGeometry args={[1.015, 64, 64]} />
         <meshPhongMaterial
           map={cloudsMap}
           transparent
-          opacity={0.3}
+          opacity={0.4}
           blending={THREE.AdditiveBlending}
           side={THREE.DoubleSide}
           depthWrite={false}
