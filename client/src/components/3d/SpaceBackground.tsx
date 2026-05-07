@@ -15,14 +15,14 @@ function DynamicSpace() {
 
   return (
     <group ref={groupRef}>
-      {/* Deep distant stars - Optimized counts */}
-      <Stars radius={150} depth={100} count={3000} factor={3} saturation={0} fade speed={0.5} />
+      {/* Deep distant stars - Cinematic density */}
+      <Stars radius={200} depth={100} count={6000} factor={4} saturation={0} fade speed={0.5} />
       {/* Mid-layer brighter stars */}
-      <Stars radius={100} depth={50} count={1000} factor={5} saturation={0.5} fade speed={1} />
+      <Stars radius={100} depth={50} count={2000} factor={6} saturation={0.8} fade speed={1} />
       
-      {/* Cosmic dust/particles - Reduced count for performance */}
-      <Sparkles count={500} scale={25} size={1.5} speed={0.2} opacity={0.3} color="#00ffff" />
-      <Sparkles count={500} scale={25} size={1} speed={0.3} opacity={0.2} color="#ff00ff" />
+      {/* Cosmic dust/particles - Layered for depth */}
+      <Sparkles count={800} scale={35} size={2} speed={0.4} opacity={0.4} color="#4ca6ff" />
+      <Sparkles count={600} scale={30} size={1.5} speed={0.5} opacity={0.3} color="#ffffff" />
     </group>
   );
 }

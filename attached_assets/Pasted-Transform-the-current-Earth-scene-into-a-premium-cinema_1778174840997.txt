@@ -1,0 +1,85 @@
+Transform the current Earth scene into a premium cinematic NASA-style space experience.
+
+MAIN GOAL:
+The final output should look exactly like a futuristic interactive space website with:
+- a large realistic Earth
+- a bright detailed Moon
+- visible glowing orbital trajectory
+- smooth fast animations
+- premium cinematic lighting
+- immersive zoom effects
+
+EARTH:
+- Make Earth much larger and dominant on screen.
+- Use ultra realistic 4K Earth textures:
+  - day map
+  - night city lights
+  - clouds layer
+  - atmospheric glow
+- Earth should rotate visibly faster (not slow/static).
+- Rotation must still feel smooth and realistic.
+- Add blue atmospheric rim light around Earth.
+- Add realistic sunlight and shadow direction.
+
+MOON:
+- Add a highly realistic Moon with:
+  - detailed craters
+  - surface roughness
+  - proper shadows
+  - realistic moon texture
+- Moon should be brighter and clearly visible.
+- Moon should not look dull or gray blob-like.
+- Add subtle glow/reflection from sunlight.
+- Moon should rotate slowly on its own axis.
+- Increase Moon visibility and contrast.
+
+MOON ORBIT:
+- Moon must orbit Earth continuously.
+- Orbit speed should be faster and smoother than current version.
+- Use realistic elliptical orbit motion.
+- Add a visible glowing orbital trajectory/path around Earth.
+- Orbit line should:
+  - glow softly
+  - feel futuristic
+  - remain subtle and elegant
+- Add moving light particles on the trajectory path for realism.
+- Moon must stay perfectly aligned on the orbit path.
+
+CAMERA & SCROLL EFFECTS:
+- Add ultra smooth zoom-in and zoom-out while scrolling.
+- Scrolling down:
+  - smoothly zoom toward Earth and Moon.
+- Scrolling up:
+  - smoothly zoom back into space.
+- Add cinematic easing/inertia.
+- Prevent jerky movements.
+- Keep Earth and Moon centered during camera transitions.
+
+INTERACTION:
+- Add subtle mouse parallax movement.
+- Scene should feel immersive and alive.
+- Add smooth floating motion to the entire space environment.
+
+SPACE BACKGROUND:
+- Add deep realistic outer-space background.
+- Add stars, nebula, galaxy dust, and subtle space fog.
+- Add cinematic sunlight from one corner.
+- Add tiny floating particles for depth.
+
+VISUAL STYLE:
+The entire scene should look like:
+- NASA visualization
+- Apple-style cinematic website
+- SpaceX interactive landing page
+- premium WebGL portfolio experience
+
+TECH:
+- Use React Three Fiber + Drei.
+- Use useFrame for smooth animations.
+- Use GSAP or Framer Motion for cinematic camera movement.
+- Optimize performance for smooth FPS.
+
+IMPORTANT:
+- Keep animations fluid and continuous.
+- No laggy or robotic movement.
+- Everything should feel premium, smooth, futuristic, and realistic.

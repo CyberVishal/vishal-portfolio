@@ -27,12 +27,14 @@ export default function Hero() {
       <div className="absolute inset-0 z-0">
         <Suspense fallback={<div className="w-full h-full bg-gradient-to-b from-primary/20 via-background to-background" />}>
           <Canvas camera={{ position: [0, 0, 4.5] }}>
-            <ambientLight intensity={0.05} />
-            {/* Main Sun Light */}
-            <directionalLight position={[5, 3, 5]} intensity={2.5} color="#ffffff" castShadow />
-            {/* Cinematic rim lights for depth */}
-            <directionalLight position={[-5, -3, -5]} intensity={0.5} color="#00ffff" />
-            <directionalLight position={[0, 5, -5]} intensity={0.3} color="#ff00ff" />
+            <ambientLight intensity={0.08} />
+            {/* Main Cinematic Sun Light (from top right corner) */}
+            <directionalLight position={[10, 8, 5]} intensity={3.5} color="#ffffff" castShadow />
+            {/* Cinematic rim lights for depth and atmosphere */}
+            <directionalLight position={[-10, -5, -5]} intensity={1.5} color="#4ca6ff" />
+            <directionalLight position={[0, -5, -10]} intensity={1.0} color="#ff00ff" />
+            {/* Fill light */}
+            <directionalLight position={[5, 0, -5]} intensity={0.5} color="#00ffff" />
             
             <CyberpunkEarth />
           </Canvas>

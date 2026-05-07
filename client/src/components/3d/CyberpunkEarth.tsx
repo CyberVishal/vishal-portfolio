@@ -27,9 +27,9 @@ export function CyberpunkEarth() {
   
   const isMobile = viewport.width < 4;
   // Make Earth significantly bigger
-  const baseScale = isMobile ? 1.8 : 3.0; 
+  const baseScale = isMobile ? 2.5 : 4.2; 
   // Position lower so it supports the hero text and looks massive
-  const basePosition = isMobile ? new THREE.Vector3(0, -1.5, -3) : new THREE.Vector3(0, -1.2, -4);
+  const basePosition = isMobile ? new THREE.Vector3(0, -2.0, -2) : new THREE.Vector3(0, -1.8, -3);
 
   useEffect(() => {
     // Initial scroll setup
@@ -45,24 +45,24 @@ export function CyberpunkEarth() {
     const scrollProgress = Math.min(scrollY / maxScroll, 1);
     
     // Zoom in and move up as user scrolls down
-    targetZ.current = scrollProgress * 4.5; // Moves 4.5 units closer
-    targetY.current = scrollProgress * 0.8;
+    targetZ.current = scrollProgress * 6.5; // Massive cinematic zoom
+    targetY.current = scrollProgress * 1.2;
 
-    // Independent rotations
+    // Independent rotations (faster and smoother)
     if (earthRotationRef.current) {
-      earthRotationRef.current.rotation.y += 0.03 * delta;
+      earthRotationRef.current.rotation.y += 0.06 * delta;
     }
     
     if (cloudsRef.current) {
-      cloudsRef.current.rotation.y += 0.04 * delta;
+      cloudsRef.current.rotation.y += 0.075 * delta;
     }
 
     if (moonOrbitRef.current) {
-      moonOrbitRef.current.rotation.y += 0.015 * delta; // Orbit speed
+      moonOrbitRef.current.rotation.y += 0.04 * delta; // Faster orbit
     }
     
     if (moonMeshRef.current) {
-      moonMeshRef.current.rotation.y += 0.015 * delta; // Moon self-rotation (tidally locked)
+      moonMeshRef.current.rotation.y += 0.04 * delta; // Moon self-rotation (tidally locked)
     }
 
     // Smooth Mouse parallax (adds inertia and weight)
@@ -105,11 +105,11 @@ export function CyberpunkEarth() {
       <group ref={earthRotationRef}>
         {/* Atmosphere / Outer Glow */}
         <mesh>
-          <sphereGeometry args={[1.05, 64, 64]} />
+          <sphereGeometry args={[1.06, 64, 64]} />
           <meshPhongMaterial 
             color="#4ca6ff" 
             transparent 
-            opacity={0.12} 
+            opacity={0.2} 
             blending={THREE.AdditiveBlending} 
             side={THREE.BackSide} 
             depthWrite={false} 
@@ -118,11 +118,11 @@ export function CyberpunkEarth() {
         
         {/* Inner Rim Light */}
         <mesh>
-          <sphereGeometry args={[1.02, 64, 64]} />
+          <sphereGeometry args={[1.025, 64, 64]} />
           <meshPhongMaterial 
             color="#00ffff" 
             transparent 
-            opacity={0.15} 
+            opacity={0.25} 
             blending={THREE.AdditiveBlending} 
             side={THREE.BackSide} 
             depthWrite={false} 
@@ -159,20 +159,41 @@ export function CyberpunkEarth() {
         </mesh>
       </group>
 
-      {/* Moon Orbit Group */}
+      {/* Orbital Mechanics & Moon */}
       {/* Tilt the orbit slightly for realism */}
-      <group rotation={[0.1, 0, 0.1]} ref={moonOrbitRef}>
-        {/* Moon Mesh positioned at a distance */}
-        <mesh ref={moonMeshRef} position={[2.5, 0, 0]}>
-          <sphereGeometry args={[0.27, 64, 64]} />
-          <meshPhongMaterial
-            map={moonMap}
-            bumpMap={moonMap} // Using color map as bump map for craters
-            bumpScale={0.005}
-            shininess={5}
-            specular={new THREE.Color("#333333")}
+      <group rotation={[0.15, 0, 0.15]}>
+        {/* Glowing Orbital Trajectory Line */}
+        <mesh rotation={[Math.PI / 2, 0, 0]}>
+          <ringGeometry args={[3.28, 3.32, 128]} />
+          <meshBasicMaterial 
+            color="#4ca6ff" 
+            transparent 
+            opacity={0.15} 
+            side={THREE.DoubleSide} 
+            blending={THREE.AdditiveBlending}
           />
         </mesh>
+
+        {/* Moon Orbit Group */}
+        <group ref={moonOrbitRef}>
+          {/* Moon Mesh positioned at a cinematic distance */}
+          <mesh ref={moonMeshRef} position={[3.3, 0, 0]}>
+            <sphereGeometry args={[0.35, 64, 64]} />
+            <meshPhongMaterial
+              map={moonMap}
+              bumpMap={moonMap} // Using color map as bump map for craters
+              bumpScale={0.02}
+              shininess={15}
+              specular={new THREE.Color("#aaaaaa")}
+            />
+          </mesh>
+          
+          {/* Tiny glowing atmosphere/reflection around the moon */}
+          <mesh position={[3.3, 0, 0]}>
+             <sphereGeometry args={[0.38, 32, 32]} />
+             <meshBasicMaterial color="#ffffff" transparent opacity={0.08} blending={THREE.AdditiveBlending} depthWrite={false} />
+          </mesh>
+        </group>
       </group>
     </group>
   );
