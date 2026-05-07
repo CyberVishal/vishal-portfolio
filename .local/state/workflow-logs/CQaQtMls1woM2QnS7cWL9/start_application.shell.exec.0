@@ -1,0 +1,110 @@
+
+> rest-express@1.0.0 dev:client
+> vite dev --port 5000
+
+[1G[0K
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J
+  [32m[1mVITE[22m v7.1.12[39m  [2mready in [0m[1m393[22m[2m[0m ms[22m
+
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5000[22m/[39m
+  [32m➜[39m  [1mNetwork[22m: [36mhttp://172.31.84.162:[1m5000[22m/[39m
+[2m[32m  ➜[39m[22m[2m  press [22m[1mh + enter[22m[2m to show help[22m
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+[RUNTIME_ERROR]{"type":"runtime-error","timestamp":1778173842430,"name":"Error","message":"Error creating WebGL context.","stack":"    at new WebGLRenderer (http://localhost:5000/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-BVVVSF52.js?v=b7ebb0c9:41561:19)\n\n\n\n\n\n\n\n\n"}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[RUNTIME_ERROR]{"type":"runtime-error","timestamp":1778173842430,"name":"Error","message":"Error creating WebGL context.","stack":"    at new WebGLRenderer (http://localhost:5000/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-BVVVSF52.js?v=b7ebb0c9:41561:19)\n\n\n\n\n\n\n\n\n"} [33m(x2)[39m
+[RUNTIME_ERROR]{"type":"runtime-error","timestamp":1778173842453,"name":"Error","message":"Error creating WebGL context.","stack":"    at new WebGLRenderer (http://localhost:5000/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-BVVVSF52.js?v=b7ebb0c9:41561:19)\n\n\n\n\n\n\n\n\n"}
+[RUNTIME_ERROR]{"type":"runtime-error","timestamp":1778173842531,"name":"Error","message":"Error creating WebGL context.","stack":"    at new WebGLRenderer (http://localhost:5000/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-BVVVSF52.js?v=b7ebb0c9:41561:19)\n\n\n\n\n\n\n\n\n"}
+[RUNTIME_ERROR]{"type":"runtime-error","timestamp":1778173842652,"name":"Error","message":"Error creating WebGL context.","stack":"    at new WebGLRenderer (http://localhost:5000/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-BVVVSF52.js?v=b7ebb0c9:41561:19)\n\n\n\n\n\n\n\n\n"}
+[RUNTIME_ERROR]{"type":"runtime-error","timestamp":1778173842693,"name":"Error","message":"Error creating WebGL context.","stack":"    at new WebGLRenderer (http://localhost:5000/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-BVVVSF52.js?v=b7ebb0c9:41561:19)\n\n\n\n\n\n\n\n\n"}
+[RUNTIME_ERROR]{"type":"runtime-error","timestamp":1778173842765,"name":"Error","message":"Error creating WebGL context.","stack":"    at new WebGLRenderer (http://localhost:5000/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-BVVVSF52.js?v=b7ebb0c9:41561:19)\n\n\n\n\n\n\n\n\n"}
+[RUNTIME_ERROR]{"type":"runtime-error","timestamp":1778173842851,"name":"Error","message":"Error creating WebGL context.","stack":"    at new WebGLRenderer (http://localhost:5000/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-BVVVSF52.js?v=b7ebb0c9:41561:19)\n\n\n\n\n\n\n\n\n"}
+[RUNTIME_ERROR]{"type":"runtime-error","timestamp":1778173842927,"name":"Error","message":"Error creating WebGL context.","stack":"    at new WebGLRenderer (http://localhost:5000/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-BVVVSF52.js?v=b7ebb0c9:41561:19)\n\n\n\n\n\n\n\n\n"}
+[RUNTIME_ERROR]{"type":"runtime-error","timestamp":1778173843030,"name":"Error","message":"Error creating WebGL context.","stack":"    at new WebGLRenderer (http://localhost:5000/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-BVVVSF52.js?v=b7ebb0c9:41561:19)\n\n\n\n\n\n\n\n\n"}
+[RUNTIME_ERROR]{"type":"runtime-error","timestamp":1778173843094,"name":"Error","message":"Error creating WebGL context.","stack":"    at new WebGLRenderer (http://localhost:5000/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-BVVVSF52.js?v=b7ebb0c9:41561:19)\n\n\n\n\n\n\n\n\n"}
+[RUNTIME_ERROR]{"type":"runtime-error","timestamp":1778173843168,"name":"Error","message":"Error creating WebGL context.","stack":"    at new WebGLRenderer (http://localhost:5000/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-BVVVSF52.js?v=b7ebb0c9:41561:19)\n\n\n\n\n\n\n\n\n"}
+[RUNTIME_ERROR]{"type":"runtime-error","timestamp":1778173843257,"name":"Error","message":"Error creating WebGL context.","stack":"    at new WebGLRenderer (http://localhost:5000/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-BVVVSF52.js?v=b7ebb0c9:41561:19)\n\n\n\n\n\n\n\n\n"}
+[RUNTIME_ERROR]{"type":"runtime-error","timestamp":1778173843333,"name":"Error","message":"Error creating WebGL context.","stack":"    at new WebGLRenderer (http://localhost:5000/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-BVVVSF52.js?v=b7ebb0c9:41561:19)\n\n\n\n\n\n\n\n\n"}
+[RUNTIME_ERROR]{"type":"runtime-error","timestamp":1778173843413,"name":"Error","message":"Error creating WebGL context.","stack":"    at new WebGLRenderer (http://localhost:5000/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-BVVVSF52.js?v=b7ebb0c9:41561:19)\n\n\n\n\n\n\n\n\n"}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m5:22:51 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/index.css, /src/components/3d/CyberpunkEarth.tsx[22m
+[1G[0K⠙[1G[0K
